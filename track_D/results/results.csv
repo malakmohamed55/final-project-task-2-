@@ -1,0 +1,18 @@
+
+sample_id,language,command_type,expected_text,model,recognized_text,processing_time_sec
+AR01,Arabic,Move Forward,"يا كرسي اتحرك قدام",Tiny,"يقرسي تحرك وديم",1.71
+AR01,Arabic,Move Forward,"يا كرسي اتحرك قدام",Base,"يكورسي اتحرك ادام",3.63
+AR02,Arabic,Battery Level,"يا كرسي، قولي نسبة البطارية كام",Tiny,"يا كورسي واللي نسبت البطارية كام",2.11
+AR02,Arabic,Battery Level,"يا كرسي، قولي نسبة البطارية كام",Base,"وكورسي ولي نسبت البطارية كم",3.03
+EN01,English,Battery Level,"Wheelchair, tell me the battery level.",Tiny,"Well, it's sure, tell me the battery 11.",1.29
+EN01,English,Battery Level,"Wheelchair, tell me the battery level.",Base,"Well it sure, tell me the battery 11.",2.53
+EN02,English,Move Forward,"Wheelchair, move forward.",Tiny,"Well, it's here. Move forward.",1.22
+EN02,English,Move Forward,"Wheelchair, move forward.",Base,"Walecher, move forward.",2.14
+AR03,Arabic,Move Backward,"يا كرسي، اتحرك لورا",Tiny,"يقرسي اتحرق لور",1.51
+AR03,Arabic,Move Backward,"يا كرسي، اتحرك لورا",Base,"يكورسي اتحرق الور",2.77
+AR04,Arabic,Current Mode,"يا كرسي، إنت شغال على أنهي وضع؟",Tiny,"يكورسي انتش الرئل على أن يوضى",1.56
+AR04,Arabic,Current Mode,"يا كرسي، إنت شغال على أنهي وضع؟",Base,"يكورسي ان تشغرل على ان يوضع",3.53
+EN03,English,Current Mode,"Wheelchair, tell me which mode you're in.",Tiny,"Will it share? Tell me which mood you are in.",1.55
+EN03,English,Current Mode,"Wheelchair, tell me which mode you're in.",Base,"Will etcher, tell me which mode you are in.",2.48
+EN04,English,Emergency Stop,"Wheelchair, stop immediately!",Tiny,"Goal chair, stop immediately.",1.28
+EN04,English,Emergency Stop,"Wheelchair, stop immediately!",Base,"Valychev, stop immediately.",2.29
