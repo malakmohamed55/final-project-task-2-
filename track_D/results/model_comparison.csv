@@ -1,0 +1,5 @@
+language,model,Average_WER,Average_Processing_Time
+Arabic,Base,0.8601190476190477,3.2399999999999998
+Arabic,Tiny,0.8392857142857143,1.7225
+English,Base,0.5595238095238095,2.36
+English,Tiny,1.0,1.335
