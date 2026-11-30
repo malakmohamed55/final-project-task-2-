@@ -1,0 +1,26 @@
+[
+    {
+        "sample_id": "EN01",
+        "expected_text": "Wheelchair, tell me the battery level.",
+        "recognized_text": "well it chair don't mean the battery eleven",
+        "processing_time_sec": 1.376
+    },
+    {
+        "sample_id": "EN02",
+        "expected_text": "Wheelchair, move forward.",
+        "recognized_text": "well it your move forward",
+        "processing_time_sec": 0.732
+    },
+    {
+        "sample_id": "EN03",
+        "expected_text": "Wheelchair, tell me which mode you're in.",
+        "recognized_text": "when a chair tell me which more you are in",
+        "processing_time_sec": 0.872
+    },
+    {
+        "sample_id": "EN04",
+        "expected_text": "Wheelchair, stop immediately!",
+        "recognized_text": "will cheer stop immediately",
+        "processing_time_sec": 0.96
+    }
+]

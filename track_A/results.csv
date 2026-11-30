@@ -1,1 +1,9 @@
 date,device,model,model_version_or_quantization,language,noise_condition,test_samples,correct_transcriptions,transcription_accuracy_percent,correct_intents,intent_accuracy_percent,unsafe_commands_tested,unsafe_commands_rejected,unsafe_rejection_percent,avg_latency_ms,p95_latency_ms,peak_ram_mb,cpu_usage_percent,offline_test_pass,10_min_reliability_pass,notes
+2026-11-28,Windows CPU,Whisper,Tiny,Arabic,Not classified,4,,,,,,,,1722.5,,,,,,Preliminary; WER 83.93%; inference timing; not tested on Raspberry Pi 5
+2026-11-28,Windows CPU,Whisper,Base,Arabic,Not classified,4,,,,,,,,3240,,,,,,Preliminary; WER 86.01%; inference timing; not tested on Raspberry Pi 5
+2026-11-28,Windows CPU,Whisper,Tiny,English,Not classified,4,,,,,,,,1335,,,,,,Preliminary; WER 100.00%; inference timing; not tested on Raspberry Pi 5
+2026-11-28,Windows CPU,Whisper,Base,English,Not classified,4,,,,,,,,2360,,,,,,Preliminary; WER 55.95%; inference timing; not tested on Raspberry Pi 5
+2026-11-28,GitHub Codespaces CPU,Vosk,vosk-model-ar-mgb2-0.4,Arabic,Not classified,4,0,0,,,,,,1500.75,1714,727.46,76.62,,,Exact match accuracy; WER 59.52%; inference timing excludes model loading; loading time 3.235 sec; max CPU 109.7%; not tested on Raspberry Pi 5
+2026-11-28,GitHub Codespaces CPU,Vosk,vosk-model-small-en-us-0.15,English,Not classified,4,0,0,,,,,,789.5,946,194.52,81.6,,,Exact match accuracy; WER 88.10%; inference timing excludes model loading; loading time 1.037 sec; max CPU 109.6%; not tested on Raspberry Pi 5
+
+2026-11-30,GitHub Codespaces CPU,Hybrid Classifier,Rule-based + Gemma 3 1B Q4_K_M,Arabic+English,Typed messages,200,,,,,,,,198,572.6,1212.91,1.25,,Yes,"600-sec test; 0 errors; 125 Rule-based; 75 Gemma fallback; max latency 684.2 ms; max sampled CPU 10%; typed messages only; not tested on Raspberry Pi 5; offline operation not verified"

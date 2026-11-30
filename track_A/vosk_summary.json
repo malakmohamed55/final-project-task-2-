@@ -1,0 +1,12 @@
+[
+    {
+        "language": "Arabic",
+        "average_wer_percent": 59.52,
+        "average_processing_time_sec": 1.494
+    },
+    {
+        "language": "English",
+        "average_wer_percent": 88.1,
+        "average_processing_time_sec": 0.985
+    }
+]

@@ -1,0 +1,6 @@
+# AI Wheelchair Companion - Track A dependencies
+llama-cpp-python==0.3.38
+gradio==6.32.0
+vosk==0.3.45
+psutil==7.2.2
+edge-tts

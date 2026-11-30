@@ -1,0 +1,15 @@
+# Python temporary files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Large downloaded AI models
+track_A/models/
+track_A/gemma_test/models/
+*.gguf
+*.zip
+
+# Temporary audio and generated files
+*.mp3
+*.tmp

@@ -119,3 +119,16 @@ Additional testing is required before selecting a final speech recognition model
 | `visualize_results.py` | Graph generation script |
 | `wer_comparison.png` | WER comparison graph |
 | `processing_time_comparison.png` | Processing time comparison graph |
+Few-shot prompting accuracy: 83.33%
+
+
+
+Correct predictions: 5/6
+
+
+
+Remaining error: Battery question misclassified as Health Information.
+
+
+
+Improvement over initial prompt: 33.33 percentage points.

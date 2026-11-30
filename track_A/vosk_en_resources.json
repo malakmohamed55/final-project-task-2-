@@ -1,0 +1,26 @@
+{
+    "language": "English",
+    "model": "models/vosk-model-small-en-us-0.15",
+    "loading_time_sec": 1.037,
+    "peak_ram_mb": 194.52,
+    "average_cpu_percent": 81.6,
+    "max_cpu_percent": 109.6,
+    "audio_results": [
+        {
+            "audio": "english_test.wav",
+            "processing_time_sec": 0.963
+        },
+        {
+            "audio": "english_test2.wav",
+            "processing_time_sec": 0.638
+        },
+        {
+            "audio": "english_test3.wav",
+            "processing_time_sec": 0.848
+        },
+        {
+            "audio": "english_test4.wav",
+            "processing_time_sec": 0.709
+        }
+    ]
+}

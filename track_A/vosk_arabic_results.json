@@ -1,0 +1,26 @@
+[
+    {
+        "sample_id": "AR01",
+        "expected_text": "يا كرسي اتحرك قدام",
+        "recognized_text": "كرسي متحرك قدام",
+        "processing_time_sec": 1.351
+    },
+    {
+        "sample_id": "AR02",
+        "expected_text": "يا كرسي، قولي نسبة البطارية كام",
+        "recognized_text": "كرسي قل لي نسبة البطارية كيم",
+        "processing_time_sec": 1.787
+    },
+    {
+        "sample_id": "AR03",
+        "expected_text": "يا كرسي، اتحرك لورا",
+        "recognized_text": "هي كرسي التحرك لورا",
+        "processing_time_sec": 1.399
+    },
+    {
+        "sample_id": "AR04",
+        "expected_text": "يا كرسي، إنت شغال على أنهي وضع؟",
+        "recognized_text": "كرسي انتشر على أن يوضع",
+        "processing_time_sec": 1.439
+    }
+]

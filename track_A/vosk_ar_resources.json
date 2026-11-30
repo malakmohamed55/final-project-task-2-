@@ -1,0 +1,26 @@
+{
+    "language": "Arabic",
+    "model": "models/vosk-model-ar-mgb2-0.4",
+    "loading_time_sec": 3.235,
+    "peak_ram_mb": 727.46,
+    "average_cpu_percent": 76.62,
+    "max_cpu_percent": 109.7,
+    "audio_results": [
+        {
+            "audio": "arabic_test.wav",
+            "processing_time_sec": 1.362
+        },
+        {
+            "audio": "arabic_test2.wav",
+            "processing_time_sec": 1.751
+        },
+        {
+            "audio": "arabic_test3.wav",
+            "processing_time_sec": 1.386
+        },
+        {
+            "audio": "arabic_test4.wav",
+            "processing_time_sec": 1.504
+        }
+    ]
+}
