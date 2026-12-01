@@ -77,7 +77,7 @@ FORWARD = ["forward", "ahead", "go straight", "move forward", "قدام", "لق�
 BACKWARD = ["backward", "backwards", "back", "لورا", "ورا", "للورا", "reverse", "للخلف", "ورا", "ارجع", "رجوع"]
 LEFT = ["left", "يسار", "شمال", "لليسار", "للشمال"]
 RIGHT = ["right", "يمين", "لليمين"]
-MOVE_VERBS = ["ناحيه", "ناحية", "move", "go", "turn", "drive", "head", "اتحرك", "تحرك", "امشي",
+MOVE_VERBS = ["steer", "ناحيه", "ناحية", "move", "go", "turn", "drive", "head", "اتحرك", "تحرك", "امشي",
               "لف", "اتجه", "روح", "سير"]
 
 COMMAND_FOR = {
