@@ -53,7 +53,7 @@ OBSTACLE = ["obstacle", "in my way", "something in", "anything in", "واقفه"
             "عقبه", "عقبات", "قدامي", "قدام الكرسي", "الطريق", "سالك"]
 STOP = ["stop", "halt", "وقف", "قف", "توقف", "اقف"]
 FORWARD = ["forward", "ahead", "go straight", "move forward", "قدام", "لقدام", "للامام", "امام", "امشي"]
-BACKWARD = ["backward", "backwards", "back", "reverse", "للخلف", "ورا", "ارجع", "رجوع"]
+BACKWARD = ["backward", "backwards", "back", "لورا", "ورا", "للورا", "reverse", "للخلف", "ورا", "ارجع", "رجوع"]
 LEFT = ["left", "يسار", "شمال", "لليسار", "للشمال"]
 RIGHT = ["right", "يمين", "لليمين"]
 MOVE_VERBS = ["ناحيه", "ناحية", "move", "go", "turn", "drive", "head", "اتحرك", "تحرك", "امشي",

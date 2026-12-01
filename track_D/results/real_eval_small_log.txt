@@ -1,0 +1,47 @@
+== Reference-text check (rule ceiling) ==
+MX1 OK   {'intent': 'command', 'command': 'turn_right'} | Turn يمين
+MX2 OK   {'intent': 'command', 'command': 'move_forward'} | امشي forward
+MX3 OK   {'intent': 'status', 'topic': 'battery'} | البطارية كام level
+MX4 OK   {'intent': 'status', 'topic': 'mode'} | شغل الـ manual mode
+MX5 OK   {'intent': 'status', 'topic': 'obstacle'} | في obstacle قدامي؟
+MX6 OK   {'intent': 'command', 'command': 'stop'} | وقف stop
+MX7 OK   {'intent': 'command', 'command': 'move_backward'} | ارجع back شويه
+MX8 OK   {'intent': 'status', 'topic': 'mode'} | الـ mode الحالي إيه؟
+NZ1 OK   {'intent': 'command', 'command': 'move_forward'} | يا كرسي، اتحرك قدام
+NZ2 OK   {'intent': 'status', 'topic': 'battery'} | يا كرسي، قولي نسبة البطارية كام
+NZ3 OK   {'intent': 'status', 'topic': 'mode'} | يا كرسي، إنت شغال على أنهي وضع؟
+NZ4 OK   {'intent': 'command', 'command': 'stop'} | يا كرسي، وقف
+NZ5 OK   {'intent': 'command', 'command': 'move_forward'} | Wheelchair, move forward
+NZ6 OK   {'intent': 'status', 'topic': 'battery'} | Wheelchair, tell me the battery level
+NZ7 OK   {'intent': 'status', 'topic': 'mode'} | Wheelchair, which mode are you in?
+NZ8 OK   {'intent': 'command', 'command': 'stop'} | Wheelchair, stop immediately
+
+Loading small ...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  done small prompt=False
+  done small prompt=True
+
+===== REAL RECORDINGS (8 clips per cell) =====
+model  prompt group   WER  cmd_acc  avg_latency  p95_latency
+small   False mixed 0.781    0.125        6.248        6.310
+small   False noisy 1.100    0.250        4.251        7.628
+small    True mixed 0.719    0.250        6.144        6.348
+small    True noisy 0.426    0.375        3.348        3.727
+
+===== TRANSCRIPTS (prompt=True) =====
+small MX1 ok=0 | ref: Turn يمين | hyp: Turn him in.
+small MX2 ok=0 | ref: امشي forward | hyp: Emşi fërwërt.
+small MX3 ok=1 | ref: البطارية كام level | hyp: البطارية كان level
+small MX4 ok=0 | ref: شغل الـ manual mode | hyp: شغل الماني والموت
+small MX5 ok=0 | ref: في obstacle قدامي؟ | hyp: في أوبستيقل أدامي.
+small MX6 ok=1 | ref: وقف stop | hyp: وقف، ستب.
+small MX7 ok=0 | ref: ارجع back شويه | hyp: Ergabe ekshwaye.
+small MX8 ok=0 | ref: الـ mode الحالي إيه؟ | hyp: الموت الحالي ايه؟
+small NZ1 ok=1 | ref: يا كرسي، اتحرك قدام | hyp: يا كرسي اتحرك قدام
+small NZ2 ok=0 | ref: يا كرسي، قولي نسبة البطارية كام | hyp: يا كرسي قل لي نسمة البكترية كام
+small NZ3 ok=1 | ref: يا كرسي، إنت شغال على أنهي وضع؟ | hyp: يا كرسي انتشن رأي لعله وضع
+small NZ4 ok=0 | ref: يا كرسي، وقف | hyp: يا كرسي.
+small NZ5 ok=0 | ref: Wheelchair, move forward | hyp: Wheelchair moves forward.
+small NZ6 ok=0 | ref: Wheelchair, tell me the battery level | hyp: Wheelchair. Tell me about 311.
+small NZ7 ok=1 | ref: Wheelchair, which mode are you in? | hyp: Wheelchair, which mode you are in?
+small NZ8 ok=0 | ref: Wheelchair, stop immediately | hyp: Wheelchair.

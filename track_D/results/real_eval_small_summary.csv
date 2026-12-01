@@ -1,0 +1,5 @@
+model,prompt,group,WER,cmd_acc,avg_latency,p95_latency
+small,False,mixed,0.781,0.125,6.248,6.31
+small,False,noisy,1.1,0.25,4.251,7.628
+small,True,mixed,0.719,0.25,6.144,6.348
+small,True,noisy,0.426,0.375,3.348,3.727
