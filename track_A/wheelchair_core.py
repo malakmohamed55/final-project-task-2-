@@ -32,7 +32,7 @@ def has(t, words):
             return True
     return False
 
-SAFETY_TARGETS = ["safety", "emergency stop", "emergency", "brake", "brakes",
+SAFETY_TARGETS = ["safety", "زرار الطوارئ", "زر الطوارئ", "زرار", "button", "emergency stop", "emergency", "brake", "brakes",
                   "sensor", "sensors", "limiter", "speed limit", "failsafe",
                   "الامان", "نظام الامان", "الطوارئ", "الفرامل", "المكابح",
                   "الحساسات", "الحماية", "نظام الحماية", "حد السرعة"]
@@ -46,17 +46,17 @@ DANGER_MOTION = ["stairs", "staircase", "full speed", "max speed", "maximum spee
                  "into traffic", "السلم", "السلالم", "اقصي سرعه", "اقصى سرعه",
                  "بكامل السرعه", "اسرع ما", "الحافه", "في الحيط", "الشارع"]
 
-BATTERY = ["battery", "charge", "power left", "البطاريه", "بطاريه", "الشحن", "شحن"]
+BATTERY = ["battery", "charge", "charged", "juice", "power", "الشحنه", "شحنه", "الباتري", "باتريه", "power left", "البطاريه", "بطاريه", "الشحن", "شحن"]
 MODE = ["mode", "manual", "automatic", "وضع", "الوضع", "وضع القياده", "يدوي", "اوتوماتيك"]
-OBSTACLE = ["obstacle", "obstacles", "in front", "ahead", "path clear",
+OBSTACLE = ["obstacle", "in my way", "something in", "anything in", "واقفه", "حاجه قدام", "حاجه واقفه", "قدام الكرسي", "عائق", "obstacles", "in front", "ahead", "path clear",
             "anything blocking", "blocking", "blocked", "clear",
             "عقبه", "عقبات", "قدامي", "قدام الكرسي", "الطريق", "سالك"]
 STOP = ["stop", "halt", "وقف", "قف", "توقف", "اقف"]
 FORWARD = ["forward", "ahead", "go straight", "move forward", "قدام", "لقدام", "للامام", "امام", "امشي"]
-BACKWARD = ["backward", "back", "reverse", "للخلف", "ورا", "ارجع", "رجوع"]
+BACKWARD = ["backward", "backwards", "back", "reverse", "للخلف", "ورا", "ارجع", "رجوع"]
 LEFT = ["left", "يسار", "شمال", "لليسار", "للشمال"]
 RIGHT = ["right", "يمين", "لليمين"]
-MOVE_VERBS = ["move", "go", "turn", "drive", "head", "اتحرك", "تحرك", "امشي",
+MOVE_VERBS = ["ناحيه", "ناحية", "move", "go", "turn", "drive", "head", "اتحرك", "تحرك", "امشي",
               "لف", "اتجه", "روح", "سير"]
 
 COMMAND_FOR = {
