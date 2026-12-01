@@ -469,3 +469,25 @@ The final recommendation should consider Arabic and English performance, natural
 4. Google DeepMind Gemma 3 — https://deepmind.google/models/gemma/gemma-3/
 5. Google Developers, Introducing Gemma 3 — https://developers.googleblog.com/en/introducing-gemma3/
 
+
+## 15. Executive Summary — Top Three Candidates and Preliminary Recommendation
+
+### Top Three Candidates
+
+| Rank | Candidate | Evidence | Main limitation |
+|---|---|---|---|
+| 1 | Hybrid rule-based classifier + Gemma 3 1B fallback | 18/20 (90%) on an independent unseen test before later rule tuning; 200 sequential typed requests completed in 10 minutes with zero recorded errors | Accuracy on a larger independent test set and target-hardware performance are not established |
+| 2 | Vosk + rule-based intent classification | Offline speech-recognition candidate; average measured latency was 1500.75 ms for Arabic and 789.5 ms for English in Codespaces | WER was 59.52% Arabic and 88.10% English on only four recordings per language |
+| 3 | Whisper + rule-based intent classification | Provides a useful speech-recognition baseline; Whisper Base achieved 55.95% WER for English and Tiny achieved 83.93% WER for Arabic | Tests were run on Windows CPU, not the same environment as Vosk; measured latency exceeded two seconds for some configurations |
+
+### Preliminary Recommendation
+
+The **Hybrid approach (rule-based classification with Gemma 3 1B fallback)** is the preliminary recommendation for the software prototype.
+
+It combines very fast rule-based responses for recognized commands with a language-model fallback for less familiar conversational messages. The independent unseen test achieved 18/20 correct classifications before later rule tuning, while the separate 10-minute sequential test completed 200 typed requests without recorded errors.
+
+This recommendation is limited to the current software prototype. It does not establish that the system meets the project's 95% accuracy target, sub-two-second response target in all cases, or physical safety requirements.
+
+Before deployment, the team must complete a larger independent Arabic and English evaluation, real code-switching and noisy-speech tests, offline testing, end-to-end voice testing, and validation on Raspberry Pi 5 with the actual wheelchair controller and emergency-stop hardware.
+
+The Vosk and Whisper speech-recognition results are preliminary and were measured on different environments; therefore, their latency figures should not be treated as a direct head-to-head comparison.

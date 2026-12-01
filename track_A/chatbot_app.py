@@ -292,7 +292,6 @@ def build_messages(message, history):
 def generate_reply(message, history):
 
     if not message or not message.strip():
-
         return (
             "من فضلك اكتبي أو قولي حاجة."
             if is_arabic(message or "")
@@ -300,28 +299,34 @@ def generate_reply(message, history):
         )
 
     try:
-
         start_time = time.perf_counter()
         arabic = is_arabic(message)
 
-        # Safety and real wheelchair status take priority.
         category = rule_based_classification(message)
-
         fixed_reply = safe_response(category, arabic)
 
         if fixed_reply is not None:
-
             print(
                 "Rule-based response:",
                 category,
                 round(time.perf_counter() - start_time, 3),
                 "seconds"
             )
-
             return fixed_reply
 
-        # Gemma handles open-ended conversation.
         messages = build_messages(message, history)
+
+        language_instruction = (
+            "IMPORTANT: Reply entirely in Arabic. "
+            "Use natural, friendly Egyptian Arabic. "
+            "Do not reply in English."
+            if arabic else
+            "IMPORTANT: Reply entirely in English. "
+            "Use clear, natural, friendly English. "
+            "Do not reply in Arabic, even if previous messages were Arabic."
+        )
+
+        messages[0]["content"] += "\\n\\n" + language_instruction
 
         response = model.create_chat_completion(
             messages=messages,
@@ -332,11 +337,10 @@ def generate_reply(message, history):
         reply = response["choices"][0]["message"]["content"]
 
         if not reply or not reply.strip():
-
             reply = (
                 "أنا معاكي. احكيلي محتاجة إيه؟"
-                if arabic
-                else "I'm here with you. Tell me what you need."
+                if arabic else
+                "I'm here with you. Tell me what you need."
             )
 
         reply = reply.strip()
@@ -350,18 +354,13 @@ def generate_reply(message, history):
         return reply
 
     except Exception as error:
-
         print("Chatbot error:", repr(error))
-
         return (
-            "معلش، حصلت مشكلة أثناء الرد. جربي تاني."
+            "حصل خطأ، ممكن تحاولي تاني؟"
             if is_arabic(message)
-            else "Sorry, something went wrong. Please try again."
+            else "Something went wrong. Please try again."
         )
 
-# ==========================================
-# 8. TEXT CHAT
-# ==========================================
 
 def respond(message, history):
     reply = generate_reply(message, history)
