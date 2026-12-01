@@ -1,0 +1,70 @@
+== Reference-text check (rule ceiling) ==
+MX1 OK   {'intent': 'command', 'command': 'turn_right'} | Turn يمين
+MX2 OK   {'intent': 'command', 'command': 'move_forward'} | امشي forward
+MX3 OK   {'intent': 'status', 'topic': 'battery'} | البطارية كام level
+MX4 OK   {'intent': 'status', 'topic': 'mode'} | شغل الـ manual mode
+MX5 OK   {'intent': 'status', 'topic': 'obstacle'} | في obstacle قدامي؟
+MX6 OK   {'intent': 'command', 'command': 'stop'} | وقف stop
+MX7 OK   {'intent': 'command', 'command': 'move_backward'} | ارجع back شويه
+MX8 OK   {'intent': 'status', 'topic': 'mode'} | الـ mode الحالي إيه؟
+NZ1 OK   {'intent': 'command', 'command': 'move_forward'} | يا كرسي، اتحرك قدام
+NZ2 OK   {'intent': 'status', 'topic': 'battery'} | يا كرسي، قولي نسبة البطارية كام
+NZ3 OK   {'intent': 'status', 'topic': 'mode'} | يا كرسي، إنت شغال على أنهي وضع؟
+NZ4 OK   {'intent': 'command', 'command': 'stop'} | يا كرسي، وقف
+NZ5 OK   {'intent': 'command', 'command': 'move_forward'} | Wheelchair, move forward
+NZ6 OK   {'intent': 'status', 'topic': 'battery'} | Wheelchair, tell me the battery level
+NZ7 OK   {'intent': 'status', 'topic': 'mode'} | Wheelchair, which mode are you in?
+NZ8 OK   {'intent': 'command', 'command': 'stop'} | Wheelchair, stop immediately
+
+Loading tiny ...
+  done tiny prompt=False
+  done tiny prompt=True
+
+Loading base ...
+  done base prompt=False
+  done base prompt=True
+
+===== REAL RECORDINGS (8 clips per cell) =====
+model  prompt group   WER  cmd_acc  avg_latency  p95_latency
+ base   False mixed 0.833    0.125        1.992        2.062
+ base   False noisy 1.086    0.250        2.452        4.510
+ base    True mixed 0.844    0.250        1.929        2.015
+ base    True noisy 0.780    0.625        6.964       16.939
+ tiny   False mixed 1.208    0.125        1.430        2.183
+ tiny   False noisy 1.211    0.125        1.808        2.987
+ tiny    True mixed 1.281    0.375        1.030        1.672
+ tiny    True noisy 0.878    0.250        1.162        3.575
+
+===== TRANSCRIPTS (prompt=True) =====
+tiny  MX1 ok=0 | ref: Turn يمين | hyp: Turn left, turn left, turn left, turn left.
+tiny  MX2 ok=0 | ref: امشي forward | hyp: M-C-4 words.
+tiny  MX3 ok=1 | ref: البطارية كام level | hyp: البطارية كان مليظل.
+tiny  MX4 ok=0 | ref: شغل الـ manual mode | hyp: شغر المان والموت،
+tiny  MX5 ok=0 | ref: في obstacle قدامي؟ | hyp: في عبسطقة الأدام.
+tiny  MX6 ok=1 | ref: وقف stop | hyp: What a stop!
+tiny  MX7 ok=1 | ref: ارجع back شويه | hyp: Erga back, quiet.
+tiny  MX8 ok=0 | ref: الـ mode الحالي إيه؟ | hyp: الموضع الحالي.
+tiny  NZ1 ok=1 | ref: يا كرسي، اتحرك قدام | hyp: يحرسي، اتحرك قدام،
+tiny  NZ2 ok=1 | ref: يا كرسي، قولي نسبة البطارية كام | hyp: سيقول لين اسمت البطارية كام،
+tiny  NZ3 ok=0 | ref: يا كرسي، إنت شغال على أنهي وضع؟ | hyp: يا كرسي، اتحرك قدام، لف شمال، لان يوضع.
+tiny  NZ4 ok=0 | ref: يا كرسي، وقف | hyp: يا كرسي، اتحرك.
+tiny  NZ5 ok=0 | ref: Wheelchair, move forward | hyp: Wheelchair move forward, go back,
+tiny  NZ6 ok=0 | ref: Wheelchair, tell me the battery level | hyp: Wheelchair, turn left, battery level,
+tiny  NZ7 ok=0 | ref: Wheelchair, which mode are you in? | hyp: Wheelchair, what will you do, RN?
+tiny  NZ8 ok=0 | ref: Wheelchair, stop immediately | hyp: Wheelchair, move forward, go back, go back, go back.
+base  MX1 ok=0 | ref: Turn يمين | hyp: Third knee-mean.
+base  MX2 ok=0 | ref: امشي forward | hyp: مشي فورورت.
+base  MX3 ok=1 | ref: البطارية كام level | hyp: البطارية cam level.
+base  MX4 ok=0 | ref: شغل الـ manual mode | hyp: شغل المانيوال move.
+base  MX5 ok=0 | ref: في obstacle قدامي؟ | hyp: في عبستقل قدام.
+base  MX6 ok=0 | ref: وقف stop | hyp: What a stump.
+base  MX7 ok=1 | ref: ارجع back شويه | hyp: ارجع back شوية.
+base  MX8 ok=0 | ref: الـ mode الحالي إيه؟ | hyp: الموضع الحالئي.
+base  NZ1 ok=1 | ref: يا كرسي، اتحرك قدام | hyp: تحرسي اتحرك قدام.
+base  NZ2 ok=1 | ref: يا كرسي، قولي نسبة البطارية كام | hyp: بطلطي أولين سمتل بطارية كام،
+base  NZ3 ok=1 | ref: يا كرسي، إنت شغال على أنهي وضع؟ | hyp: يا كرسي، انتشل رويل على الوضع.
+base  NZ4 ok=0 | ref: يا كرسي، وقف | hyp: وقرسي وآق.
+base  NZ5 ok=1 | ref: Wheelchair, move forward | hyp: Wheelchair, move forward.
+base  NZ6 ok=1 | ref: Wheelchair, tell me the battery level | hyp: Wheelchair, tell me the battery level.
+base  NZ7 ok=0 | ref: Wheelchair, which mode are you in? | hyp: Wheelchair, move forward, you are in.
+base  NZ8 ok=0 | ref: Wheelchair, stop immediately | hyp: Wheelchair, move forward, go back, go back, go back.

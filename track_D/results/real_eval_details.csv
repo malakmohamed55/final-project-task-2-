@@ -1,0 +1,65 @@
+model,prompt,group,sample,ref,hyp,wer,cmd_ok,latency_s
+tiny,False,mixed,MX1,Turn يمين,Turn me mean,1.0,0,2.13
+tiny,False,mixed,MX2,امشي forward,M.C. forwards.,1.5,0,1.09
+tiny,False,mixed,MX3,البطارية كام level,البطارية كان مليظل,0.6666666666666666,1,1.02
+tiny,False,mixed,MX4,شغل الـ manual mode,شغر المن والموت,1.0,0,1.01
+tiny,False,mixed,MX5,في obstacle قدامي؟,Phi of a stickal odeem,1.6666666666666667,0,2.19
+tiny,False,mixed,MX6,وقف stop,What a stomp!,1.5,0,0.9
+tiny,False,mixed,MX7,ارجع back شويه,E diga abeixo aí!,1.3333333333333333,0,2.17
+tiny,False,mixed,MX8,الـ mode الحالي إيه؟,الموضل حالي,1.0,0,0.93
+tiny,False,noisy,NZ1,يا كرسي، اتحرك قدام,يحرسي اكحر لقداً,1.0,0,2.15
+tiny,False,noisy,NZ2,يا كرسي، قولي نسبة البطارية كام,سيقول لين اسمت البحرية كي,1.0,0,3.12
+tiny,False,noisy,NZ3,يا كرسي، إنت شغال على أنهي وضع؟,يقرسي أن تشغل على الان يوضع,0.8571428571428571,0,2.42
+tiny,False,noisy,NZ4,يا كرسي، وقف,يا كورسي واحد,0.6666666666666666,0,0.44
+tiny,False,noisy,NZ5,"Wheelchair, move forward","Richard, you're so good.",1.6666666666666667,0,1.34
+tiny,False,noisy,NZ6,"Wheelchair, tell me the battery level",We'll each share 10 days of battery life.,1.3333333333333333,1,1.81
+tiny,False,noisy,NZ7,"Wheelchair, which mode are you in?",What the hell? What the hell are you?,1.1666666666666667,0,2.74
+tiny,False,noisy,NZ8,"Wheelchair, stop immediately","Let's go, let's go.",2.0,0,0.44
+tiny,True,mixed,MX1,Turn يمين,"Turn left, turn left, turn left, turn left.",3.5,0,0.97
+tiny,True,mixed,MX2,امشي forward,M-C-4 words.,2.0,0,0.91
+tiny,True,mixed,MX3,البطارية كام level,البطارية كان مليظل.,0.6666666666666666,1,0.83
+tiny,True,mixed,MX4,شغل الـ manual mode,شغر المان والموت،,1.0,0,0.9
+tiny,True,mixed,MX5,في obstacle قدامي؟,في عبسطقة الأدام.,0.6666666666666666,0,2.05
+tiny,True,mixed,MX6,وقف stop,What a stop!,1.0,1,0.77
+tiny,True,mixed,MX7,ارجع back شويه,"Erga back, quiet.",0.6666666666666666,1,0.85
+tiny,True,mixed,MX8,الـ mode الحالي إيه؟,الموضع الحالي.,0.75,0,0.96
+tiny,True,noisy,NZ1,يا كرسي، اتحرك قدام,يحرسي، اتحرك قدام،,0.5,1,0.55
+tiny,True,noisy,NZ2,يا كرسي، قولي نسبة البطارية كام,سيقول لين اسمت البطارية كام،,0.6666666666666666,1,0.56
+tiny,True,noisy,NZ3,يا كرسي، إنت شغال على أنهي وضع؟,يا كرسي، اتحرك قدام، لف شمال، لان يوضع.,0.8571428571428571,0,0.67
+tiny,True,noisy,NZ4,يا كرسي، وقف,يا كرسي، اتحرك.,0.3333333333333333,0,0.51
+tiny,True,noisy,NZ5,"Wheelchair, move forward","Wheelchair move forward, go back,",0.6666666666666666,0,0.5
+tiny,True,noisy,NZ6,"Wheelchair, tell me the battery level","Wheelchair, turn left, battery level,",0.5,0,4.93
+tiny,True,noisy,NZ7,"Wheelchair, which mode are you in?","Wheelchair, what will you do, RN?",0.8333333333333334,0,1.06
+tiny,True,noisy,NZ8,"Wheelchair, stop immediately","Wheelchair, move forward, go back, go back, go back.",2.6666666666666665,0,0.52
+base,False,mixed,MX1,Turn يمين,Third Neeming,1.0,0,2.03
+base,False,mixed,MX2,امشي forward,مشي فرورت,1.0,0,1.92
+base,False,mixed,MX3,البطارية كام level,البطارية كام level,0.0,1,2.08
+base,False,mixed,MX4,شغل الـ manual mode,شغل المانيوال موت,0.75,0,1.96
+base,False,mixed,MX5,في obstacle قدامي؟,في عبستيقى الأدام,0.6666666666666666,0,2.02
+base,False,mixed,MX6,وقف stop,What a stump!,1.5,0,2.02
+base,False,mixed,MX7,ارجع back شويه,ارغاب اكشوائي,1.0,0,1.93
+base,False,mixed,MX8,الـ mode الحالي إيه؟,المد الحالي,0.75,0,1.98
+base,False,noisy,NZ1,يا كرسي، اتحرك قدام,تخرسي ادخلق الدين,1.0,0,1.12
+base,False,noisy,NZ2,يا كرسي، قولي نسبة البطارية كام,بطلطي أولين سميطل بطلطية قيم,1.0,0,4.58
+base,False,noisy,NZ3,يا كرسي، إنت شغال على أنهي وضع؟,يكورسي انتشل ريال على الميوضة,0.8571428571428571,0,4.38
+base,False,noisy,NZ4,يا كرسي، وقف,يأكور سيئة,1.0,0,3.01
+base,False,noisy,NZ5,"Wheelchair, move forward",We'll see you in the next video.,2.6666666666666665,0,1.02
+base,False,noisy,NZ6,"Wheelchair, tell me the battery level","We'll be sure, tell me the battery level.",0.6666666666666666,1,1.12
+base,False,noisy,NZ7,"Wheelchair, which mode are you in?",Which mode you are in?,0.5,1,1.1
+base,False,noisy,NZ8,"Wheelchair, stop immediately",Good luck!,1.0,0,3.29
+base,True,mixed,MX1,Turn يمين,Third knee-mean.,1.5,0,1.94
+base,True,mixed,MX2,امشي forward,مشي فورورت.,1.0,0,1.89
+base,True,mixed,MX3,البطارية كام level,البطارية cam level.,0.3333333333333333,1,1.97
+base,True,mixed,MX4,شغل الـ manual mode,شغل المانيوال move.,0.75,0,2.04
+base,True,mixed,MX5,في obstacle قدامي؟,في عبستقل قدام.,0.6666666666666666,0,1.9
+base,True,mixed,MX6,وقف stop,What a stump.,1.5,0,1.87
+base,True,mixed,MX7,ارجع back شويه,ارجع back شوية.,0.0,1,1.92
+base,True,mixed,MX8,الـ mode الحالي إيه؟,الموضع الحالئي.,1.0,0,1.9
+base,True,noisy,NZ1,يا كرسي، اتحرك قدام,تحرسي اتحرك قدام.,0.5,1,1.17
+base,True,noisy,NZ2,يا كرسي، قولي نسبة البطارية كام,بطلطي أولين سمتل بطارية كام،,0.8333333333333334,1,9.66
+base,True,noisy,NZ3,يا كرسي، إنت شغال على أنهي وضع؟,يا كرسي، انتشل رويل على الوضع.,0.5714285714285714,1,10.81
+base,True,noisy,NZ4,يا كرسي، وقف,وقرسي وآق.,1.0,0,20.24
+base,True,noisy,NZ5,"Wheelchair, move forward","Wheelchair, move forward.",0.0,1,8.3
+base,True,noisy,NZ6,"Wheelchair, tell me the battery level","Wheelchair, tell me the battery level.",0.0,1,1.08
+base,True,noisy,NZ7,"Wheelchair, which mode are you in?","Wheelchair, move forward, you are in.",0.6666666666666666,0,3.3
+base,True,noisy,NZ8,"Wheelchair, stop immediately","Wheelchair, move forward, go back, go back, go back.",2.6666666666666665,0,1.15
