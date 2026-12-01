@@ -1,0 +1,5 @@
+llama_kv_cache_iswa: using full-size SWA cache (ref: https://github.com/ggml-org/llama.cpp/pull/13194#issuecomment-2868343055)
+[en] heard='Wheelchair. Tell me the battery level.' | reply='Battery is at 73%.' | wav=wheelchair_reply_en_6a438a816843470ca7490c6e85fc749f.wav | total=4.26s
+[ar] heard='يا كرسي. أقول لي نسبت البطرية كام.' | reply='البطارية 73%.' | wav=wheelchair_reply_ar_4ff3207b67ba44398b2e270399cfb290.wav | total=3.44s
+gemma: أنا آسف جداً لسماع ذلك. الشعور باليأس أو الاكتئاب أمر صعب، وأنا هنا للاستماع إليك. لا بأس أن تشعر بهذه الط | 4.30s
+FULL OFFLINE PIPELINE OK (network blocked)
