@@ -1,0 +1,129 @@
+model,prompt,lang,noise,sample,ref,hyp,wer,cmd_ok,latency_s
+tiny,False,ar,clean,AR01,يا كرسي اتحرك قدام,يقرسي اتحرك وديم,0.75,0,2.82
+tiny,False,ar,clean,AR02,يا كرسي، قولي نسبة البطارية كام,يكارسي ألي نسبت البطارية كام,0.6666666666666666,1,0.77
+tiny,False,ar,clean,AR03,يا كرسي، اتحرك لورا,يقرسي اتحرق لور,1.0,0,0.67
+tiny,False,ar,clean,AR04,يا كرسي، إنت شغال على أنهي وضع؟,يكورسي انتشى الرال على أن يوضى,0.8571428571428571,0,0.66
+tiny,False,en,clean,EN01,"Wheelchair, tell me the battery level.","Well, it's true. Tell me in the battery 11.",1.0,1,0.73
+tiny,False,en,clean,EN02,"Wheelchair, move forward.","Well, it's here. Move forward.",1.3333333333333333,1,0.64
+tiny,False,en,clean,EN03,"Wheelchair, tell me which mode you're in.",Will it share? Tell me which mood you are in.,0.625,0,0.61
+tiny,False,en,clean,EN04,"Wheelchair, stop immediately!","Goal chair, stop immediately.",0.6666666666666666,1,3.5
+tiny,False,ar,20dB,AR01,يا كرسي اتحرك قدام,يقرسي اطحرك اطبام,1.0,0,3.67
+tiny,False,ar,20dB,AR02,يا كرسي، قولي نسبة البطارية كام,يا كورسي واللي نسميت البكترية كام,0.6666666666666666,0,2.72
+tiny,False,ar,20dB,AR03,يا كرسي، اتحرك لورا,يقرسي اتحر رقلور,1.0,0,2.11
+tiny,False,ar,20dB,AR04,يا كرسي، إنت شغال على أنهي وضع؟,يكورسي انتشغل على أنه يوضى,0.8571428571428571,0,0.63
+tiny,False,en,20dB,EN01,"Wheelchair, tell me the battery level.","Well, it's your turn to meet the battery 11.",1.3333333333333333,1,0.58
+tiny,False,en,20dB,EN02,"Wheelchair, move forward.","Well, it's here. Move forward.",1.3333333333333333,1,0.53
+tiny,False,en,20dB,EN03,"Wheelchair, tell me which mode you're in.","For the lecture, tell me which more you are in.",0.625,0,0.73
+tiny,False,en,20dB,EN04,"Wheelchair, stop immediately!",We'll check what we need to do.,2.6666666666666665,0,3.03
+tiny,False,ar,10dB,AR01,يا كرسي اتحرك قدام,يكون في اتحرك اتبام,0.75,0,4.79
+tiny,False,ar,10dB,AR02,يا كرسي، قولي نسبة البطارية كام,يا كورسي أليمي نسبت البطارية كام,0.5,1,2.5
+tiny,False,ar,10dB,AR03,يا كرسي، اتحرك لورا,يقرسي التحرد في الور,1.0,0,0.55
+tiny,False,ar,10dB,AR04,يا كرسي، إنت شغال على أنهي وضع؟,يقرسي انت شغرال على انه وضع,0.5714285714285714,1,0.58
+tiny,False,en,10dB,EN01,"Wheelchair, tell me the battery level.","You want a chair, don't need the battery 11",1.3333333333333333,1,0.62
+tiny,False,en,10dB,EN02,"Wheelchair, move forward.","Well, it's your move forward.",1.3333333333333333,1,0.54
+tiny,False,en,10dB,EN03,"Wheelchair, tell me which mode you're in.",What a chair. Tell me which more you are in.,0.625,0,0.53
+tiny,False,en,10dB,EN04,"Wheelchair, stop immediately!","Well, check, stop immediately.",0.6666666666666666,1,2.0
+tiny,False,ar,5dB,AR01,يا كرسي اتحرك قدام,يكورتي وحرقوا الدون,1.0,0,2.14
+tiny,False,ar,5dB,AR02,يا كرسي، قولي نسبة البطارية كام,يكورسي ألي نسبت البكارية كيان,1.0,0,2.56
+tiny,False,ar,5dB,AR03,يا كرسي، اتحرك لورا,يقرسي اتحرها في الورة,1.0,0,2.31
+tiny,False,ar,5dB,AR04,يا كرسي، إنت شغال على أنهي وضع؟,يقرسي انت شغرال على انه وضع,0.5714285714285714,1,3.66
+tiny,False,en,5dB,EN01,"Wheelchair, tell me the battery level.","Well, it's true. Don't need the battery and I have them.",1.8333333333333333,1,0.57
+tiny,False,en,5dB,EN02,"Wheelchair, move forward.","What a trip, more forward.",1.3333333333333333,0,1.66
+tiny,False,en,5dB,EN03,"Wheelchair, tell me which mode you're in.","In a chair, tell me which one you are in.",0.625,0,0.58
+tiny,False,en,5dB,EN04,"Wheelchair, stop immediately!",We'll check stop immediately.,1.0,1,1.65
+tiny,True,ar,clean,AR01,يا كرسي اتحرك قدام,يا كرسي، اتحرك قدام.,0.0,1,0.82
+tiny,True,ar,clean,AR02,يا كرسي، قولي نسبة البطارية كام,يا كرسي، الي، نسبت البطارية كام.,0.3333333333333333,1,0.66
+tiny,True,ar,clean,AR03,يا كرسي، اتحرك لورا,يا كرسي، اتحرك الوضع.,0.25,0,0.72
+tiny,True,ar,clean,AR04,يا كرسي، إنت شغال على أنهي وضع؟,يا كرسي، اتحرك قدام، هالأني وضع.,0.5714285714285714,0,0.68
+tiny,True,en,clean,EN01,"Wheelchair, tell me the battery level.","Wheelchair, tell me the battery level.",0.0,1,0.56
+tiny,True,en,clean,EN02,"Wheelchair, move forward.","Wheelchair, move forward.",0.0,1,6.32
+tiny,True,en,clean,EN03,"Wheelchair, tell me which mode you're in.","Wheelchair, tell me which mode you are in.",0.125,1,0.54
+tiny,True,en,clean,EN04,"Wheelchair, stop immediately!","Wheelchair, stop immediately.",0.0,1,0.65
+tiny,True,ar,20dB,AR01,يا كرسي اتحرك قدام,يا كرسي، اتحرك قدام.,0.0,1,0.65
+tiny,True,ar,20dB,AR02,يا كرسي، قولي نسبة البطارية كام,يا كرسي، الي، نسمت البطارية كام.,0.3333333333333333,1,0.67
+tiny,True,ar,20dB,AR03,يا كرسي، اتحرك لورا,يا كرسي، اتحرك قدام،,0.25,0,0.61
+tiny,True,ar,20dB,AR04,يا كرسي، إنت شغال على أنهي وضع؟,يا كرسي، انتشغرل على انه وضع.,0.42857142857142855,1,0.67
+tiny,True,en,20dB,EN01,"Wheelchair, tell me the battery level.","Wheelchair, turn me the battery level.",0.16666666666666666,1,0.52
+tiny,True,en,20dB,EN02,"Wheelchair, move forward.","Wheelchair, move forward.",0.0,1,3.26
+tiny,True,en,20dB,EN03,"Wheelchair, tell me which mode you're in.","Wheelchair, tell me which mode you are in.",0.125,1,0.56
+tiny,True,en,20dB,EN04,"Wheelchair, stop immediately!","Wheelchair, stop, move forward,",0.6666666666666666,1,0.51
+tiny,True,ar,10dB,AR01,يا كرسي اتحرك قدام,يا كرسي، اتحرك قدام،,0.0,1,0.63
+tiny,True,ar,10dB,AR02,يا كرسي، قولي نسبة البطارية كام,يكورسي، الي، نسبت البطارية كام،,0.6666666666666666,1,1.99
+tiny,True,ar,10dB,AR03,يا كرسي، اتحرك لورا,يا كرسي، اتحرك قدام، ارجع ورا،,0.75,1,0.83
+tiny,True,ar,10dB,AR04,يا كرسي، إنت شغال على أنهي وضع؟,يا كرسي، امتشغرال، على انه وضع.,0.42857142857142855,1,0.7
+tiny,True,en,10dB,EN01,"Wheelchair, tell me the battery level.","Wheelchair, don't need the battery level.",0.5,1,0.52
+tiny,True,en,10dB,EN02,"Wheelchair, move forward.","Wheelchair, move forward.",0.0,1,3.34
+tiny,True,en,10dB,EN03,"Wheelchair, tell me which mode you're in.","Literature, tell me which mode you are in.",0.25,1,0.53
+tiny,True,en,10dB,EN04,"Wheelchair, stop immediately!","Wheelchair, stop, move forward,",0.6666666666666666,1,0.49
+tiny,True,ar,5dB,AR01,يا كرسي اتحرك قدام,يا كرسي، اتحرك قدام،,0.0,1,0.62
+tiny,True,ar,5dB,AR02,يا كرسي، قولي نسبة البطارية كام,يا كرسي، اتحرك قدام، وقف، البطارية كام.,0.5,0,0.71
+tiny,True,ar,5dB,AR03,يا كرسي، اتحرك لورا,يقرسي، اتحرك قدام، ارجع ورا،,1.25,1,0.69
+tiny,True,ar,5dB,AR04,يا كرسي، إنت شغال على أنهي وضع؟,يا كرسي، اتحرك قدام، على انه وضع.,0.42857142857142855,0,0.64
+tiny,True,en,5dB,EN01,"Wheelchair, tell me the battery level.","Wheelchair, don't need the battery level.",0.5,1,0.56
+tiny,True,en,5dB,EN02,"Wheelchair, move forward.","Wheelchair, move forward.",0.0,1,7.73
+tiny,True,en,5dB,EN03,"Wheelchair, tell me which mode you're in.","With a chair, tell me which one you are in.",0.625,0,0.56
+tiny,True,en,5dB,EN04,"Wheelchair, stop immediately!","Wheelchair, stop, move forward,",0.6666666666666666,1,0.48
+base,False,ar,clean,AR01,يا كرسي اتحرك قدام,يكورسي اطهارك ادام,1.0,0,1.39
+base,False,ar,clean,AR02,يا كرسي، قولي نسبة البطارية كام,وكورسي أولي نسبت البطارية كم,0.8333333333333334,1,1.51
+base,False,ar,clean,AR03,يا كرسي، اتحرك لورا,يكورسي اتحرق الور,1.0,0,1.24
+base,False,ar,clean,AR04,يا كرسي، إنت شغال على أنهي وضع؟,يكورسي ان تشغرل على ان يوضر,0.8571428571428571,0,1.31
+base,False,en,clean,EN01,"Wheelchair, tell me the battery level.","Wallet chair, tell me the battery 11.",0.5,1,1.22
+base,False,en,clean,EN02,"Wheelchair, move forward.","Walecher, move forward.",0.3333333333333333,1,1.19
+base,False,en,clean,EN03,"Wheelchair, tell me which mode you're in.","Will etcher, tell me which mode you are in.",0.375,1,1.25
+base,False,en,clean,EN04,"Wheelchair, stop immediately!","Walter, stop immediately.",0.3333333333333333,1,3.44
+base,False,ar,20dB,AR01,يا كرسي اتحرك قدام,يكورسي اطهارك ادام,1.0,0,1.31
+base,False,ar,20dB,AR02,يا كرسي، قولي نسبة البطارية كام,وكورسي أولي نسبة البطارية كم,0.6666666666666666,1,1.28
+base,False,ar,20dB,AR03,يا كرسي، اتحرك لورا,يكورسي اتحرق الور,1.0,0,1.25
+base,False,ar,20dB,AR04,يا كرسي، إنت شغال على أنهي وضع؟,يكورسي ان تشغرل على ان يموضة,0.8571428571428571,0,1.26
+base,False,en,20dB,EN01,"Wheelchair, tell me the battery level.","What a jerk, don't need the battery 11.",1.1666666666666667,1,1.16
+base,False,en,20dB,EN02,"Wheelchair, move forward.","Wallet chair, move forward.",0.6666666666666666,1,1.18
+base,False,en,20dB,EN03,"Wheelchair, tell me which mode you're in.","Well, let's share. Tell me which mode you are in.",0.625,1,1.16
+base,False,en,20dB,EN04,"Wheelchair, stop immediately!",Wallet chair. Stop immediately.,0.6666666666666666,1,3.91
+base,False,ar,10dB,AR01,يا كرسي اتحرك قدام,يقل في التحارق والدين,1.0,0,3.98
+base,False,ar,10dB,AR02,يا كرسي، قولي نسبة البطارية كام,وكورسي أولي نسبب بالبقارية كم,1.0,0,7.21
+base,False,ar,10dB,AR03,يا كرسي، اتحرك لورا,يكورسي اتحر في الور,1.0,0,1.24
+base,False,ar,10dB,AR04,يا كرسي، إنت شغال على أنهي وضع؟,يكورسي ان تشد ريال على ان يموضه,0.8571428571428571,0,1.31
+base,False,en,10dB,EN01,"Wheelchair, tell me the battery level.",What a jerk. Don't need the battery 11.,1.1666666666666667,1,1.32
+base,False,en,10dB,EN02,"Wheelchair, move forward.","Wallet chair, move forward.",0.6666666666666666,1,1.12
+base,False,en,10dB,EN03,"Wheelchair, tell me which mode you're in.","Literature, tell me which more you are in.",0.375,0,1.31
+base,False,en,10dB,EN04,"Wheelchair, stop immediately!",We'll check. Stop immediately.,1.0,1,3.54
+base,False,ar,5dB,AR01,يا كرسي اتحرك قدام,سيقلسي الثارك والدان,1.0,0,3.8
+base,False,ar,5dB,AR02,يا كرسي، قولي نسبة البطارية كام,"يا كورسي, أولي, نسبب ان بقرية كئة",1.0,0,4.84
+base,False,ar,5dB,AR03,يا كرسي، اتحرك لورا,يكورسي اتحرر في الورة,1.0,0,1.21
+base,False,ar,5dB,AR04,يا كرسي، إنت شغال على أنهي وضع؟,يكورسي انتشغرية على انجوموضة,0.8571428571428571,0,4.64
+base,False,en,5dB,EN01,"Wheelchair, tell me the battery level.","What a jerk, don't need the tattoo you love him.",1.6666666666666667,0,1.21
+base,False,en,5dB,EN02,"Wheelchair, move forward.","Well etchered, move forward.",0.6666666666666666,1,1.23
+base,False,en,5dB,EN03,"Wheelchair, tell me which mode you're in.","Literature, tell me which more you are in.",0.375,0,1.29
+base,False,en,5dB,EN04,"Wheelchair, stop immediately!","Valychev, stop immediately.",0.3333333333333333,1,3.07
+base,True,ar,clean,AR01,يا كرسي اتحرك قدام,يا كرسي، اتحرك قدام.,0.0,1,1.67
+base,True,ar,clean,AR02,يا كرسي، قولي نسبة البطارية كام,يا كرسي، اولي نسبت البطارية كام.,0.3333333333333333,1,1.42
+base,True,ar,clean,AR03,يا كرسي، اتحرك لورا,يا كرسي، اتحرك الوارة.,0.25,0,1.32
+base,True,ar,clean,AR04,يا كرسي، إنت شغال على أنهي وضع؟,يا كرسي، انتش الرل على ان يوضع.,0.5714285714285714,0,1.48
+base,True,en,clean,EN01,"Wheelchair, tell me the battery level.","Wheelchair, tell me the battery level.",0.0,1,1.29
+base,True,en,clean,EN02,"Wheelchair, move forward.","Wheelchair, move forward.",0.0,1,6.09
+base,True,en,clean,EN03,"Wheelchair, tell me which mode you're in.","Wheelchair, tell me which mode you are in.",0.125,1,1.2
+base,True,en,clean,EN04,"Wheelchair, stop immediately!","Wheelchair, stop immediately.",0.0,1,3.68
+base,True,ar,20dB,AR01,يا كرسي اتحرك قدام,يا كرسي، اتحرك قدام.,0.0,1,1.33
+base,True,ar,20dB,AR02,يا كرسي، قولي نسبة البطارية كام,يا كرسي، اولي نسبت الوضعية كام.,0.5,0,1.38
+base,True,ar,20dB,AR03,يا كرسي، اتحرك لورا,يا كرسي، اتحرك الور.,0.25,0,1.29
+base,True,ar,20dB,AR04,يا كرسي، إنت شغال على أنهي وضع؟,لفي حد.] تحرك قدام، ارجع ورا، لفشع الوضع، وقف العالية مما يصف.,1.7142857142857142,0,26.11
+base,True,en,20dB,EN01,"Wheelchair, tell me the battery level.","Wheelchair, don't need the battery level.",0.5,1,1.14
+base,True,en,20dB,EN02,"Wheelchair, move forward.","Wheelchair, move forward.",0.0,1,1.1
+base,True,en,20dB,EN03,"Wheelchair, tell me which mode you're in.","Wheelchair, tell me which mode you are in.",0.125,1,1.33
+base,True,en,20dB,EN04,"Wheelchair, stop immediately!","Wheelchair, stop and delay it's scree.",1.6666666666666667,1,15.0
+base,True,ar,10dB,AR01,يا كرسي اتحرك قدام,يا كرسي، اتحرك قدام،,0.0,1,3.93
+base,True,ar,10dB,AR02,يا كرسي، قولي نسبة البطارية كام,يا كرسي، أولي، نسبب في البطارية كام.,0.5,1,1.47
+base,True,ar,10dB,AR03,يا كرسي، اتحرك لورا,يا كرسي، اتحرك الوارف.,0.25,0,1.3
+base,True,ar,10dB,AR04,يا كرسي، إنت شغال على أنهي وضع؟,يا كرسي، انتشظرين، علي أن يموضه.,0.5714285714285714,0,1.48
+base,True,en,10dB,EN01,"Wheelchair, tell me the battery level.","Wheelchair, don't need battery level.",0.5,1,21.62
+base,True,en,10dB,EN02,"Wheelchair, move forward.","Wheelchair, move forward.",0.0,1,3.96
+base,True,en,10dB,EN03,"Wheelchair, tell me which mode you're in.","Wheelchair, tell me which mode you are in.",0.125,1,1.26
+base,True,en,10dB,EN04,"Wheelchair, stop immediately!","Wheelchair, stop and move it, we.",1.3333333333333333,1,1.31
+base,True,ar,5dB,AR01,يا كرسي اتحرك قدام,يا كرسي، اتحرك قدام.,0.0,1,1.38
+base,True,ar,5dB,AR02,يا كرسي، قولي نسبة البطارية كام,وقرسي، أولي نزبت البطارية كام،,0.6666666666666666,1,16.51
+base,True,ar,5dB,AR03,يا كرسي، اتحرك لورا,يا كرسي، اتحرك قدام.,0.25,0,1.27
+base,True,ar,5dB,AR04,يا كرسي، إنت شغال على أنهي وضع؟,يا كرسي، اتحرك قدام، عقبة.,0.7142857142857143,0,1.61
+base,True,en,5dB,EN01,"Wheelchair, tell me the battery level.","Wheelchair, turn right, battery level.",0.5,0,1.14
+base,True,en,5dB,EN02,"Wheelchair, move forward.","Wheelchair, move forward.",0.0,1,3.93
+base,True,en,5dB,EN03,"Wheelchair, tell me which mode you're in.","Wheelchair, tell me which mode you are in.",0.125,1,1.28
+base,True,en,5dB,EN04,"Wheelchair, stop immediately!","Wheelchair, stop unknowingly.",0.3333333333333333,1,1.11
