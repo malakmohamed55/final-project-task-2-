@@ -19,6 +19,7 @@ sys.path.insert(0, str(PROJECT_ROOT / "track_A"))
 
 from hybrid_classifier import model, rule_based_classification
 from tts_engine import text_to_speech
+from wheelchair_core import respond as core_respond
 from vosk import Model, KaldiRecognizer, SetLogLevel
 
 SetLogLevel(-1)
@@ -301,6 +302,11 @@ def generate_reply(message, history):
     try:
         start_time = time.perf_counter()
         arabic = is_arabic(message)
+
+        core = core_respond(message)
+        if core["intent"] != "unknown":
+            print("Core response:", core["intent"])
+            return core["reply"]
 
         category = rule_based_classification(message)
         fixed_reply = safe_response(category, arabic)

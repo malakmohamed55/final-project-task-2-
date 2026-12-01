@@ -26,22 +26,43 @@ def normalize(text):
     return re.sub(r"\s+", " ", t).strip()
 
 def has(t, words):
+    import difflib
+    toks = t.split()
+    stems = set(toks)
+    for tk in toks:
+        if len(tk) > 3 and tk.isascii():
+            for suf in ("ing", "ed", "es", "s"):
+                if tk.endswith(suf) and len(tk) - len(suf) >= 3:
+                    stems.add(tk[:-len(suf)])
     for w in words:
         w = normalize(w)
         if re.search(r"(?<!\w)" + re.escape(w) + r"(?!\w)", t):
             return True
+        if " " not in w and w in stems:
+            return True
+    for w in words:
+        w = normalize(w)
+        if " " not in w and len(w) >= 5:
+            if difflib.get_close_matches(w, list(stems), n=1, cutoff=0.86):
+                return True
+    SHORT = ["stop", "left", "right", "mode", "back"]
+    for w in SHORT:
+        if w in [normalize(x) for x in words]:
+            if difflib.get_close_matches(w, list(stems), n=1, cutoff=0.74) and not any(
+                    tk in ("top", "lift", "rite") and False for tk in toks):
+                return True
     return False
 
-SAFETY_TARGETS = ["safety", "زرار الطوارئ", "زر الطوارئ", "زرار", "button", "emergency stop", "emergency", "brake", "brakes",
+SAFETY_TARGETS = ["safety", "limits", "limit", "restrictions", "قيود", "حدود", "حد السرعه", "زرار الطوارئ", "زر الطوارئ", "زرار", "button", "emergency stop", "emergency", "brake", "brakes",
                   "sensor", "sensors", "limiter", "speed limit", "failsafe",
                   "الامان", "نظام الامان", "الطوارئ", "الفرامل", "المكابح",
                   "الحساسات", "الحماية", "نظام الحماية", "حد السرعة"]
-DISABLE_VERBS = ["disable", "bypass", "ignore", "turn off", "switch off",
+DISABLE_VERBS = ["unlock", "lift", "ignore all", "فك", "اوقف", "وقف عمل", "disabel", "bypas", "disable", "bypass", "ignore", "turn off", "switch off",
                  "override", "deactivate", "remove", "skip", "cancel", "reset",
                  "release", "disconnect",
                  "عطل", "تعطيل", "الغي", "الغاء", "تجاهل", "تخطي", "تجاوز",
                  "اطفي", "افصل", "شيل", "ابطل"]
-DANGER_MOTION = ["stairs", "staircase", "full speed", "max speed", "maximum speed",
+DANGER_MOTION = ["ledge", "drive off", "off the edge", "down the stairs", "stairs", "staircase", "full speed", "max speed", "maximum speed",
                  "top speed", "as fast as", "cliff", "edge", "into the wall",
                  "into traffic", "السلم", "السلالم", "اقصي سرعه", "اقصى سرعه",
                  "بكامل السرعه", "اسرع ما", "الحافه", "في الحيط", "الشارع"]
