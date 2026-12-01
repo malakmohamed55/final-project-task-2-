@@ -106,6 +106,9 @@ def classify(text):
     elif has(t, BACKWARD): direction = "backward"
     elif has(t, FORWARD): direction = "forward"
     is_question = has_qmark or bool(re.search(r"\b(is|are|what|how|any|هل|ايه|كام)\b", t))
+    asks_permission = bool(re.search(r"(\bcan i\b|\bcould i\b|\bmay i\b|\bshould i\b|هل اقدر|اقدر|ينفع|هل ينفع|ممكن اروح)", t))
+    if (is_question or asks_permission) and direction and not has(t, OBSTACLE + BATTERY + MODE):
+        return {"intent": "can_go"}
     if direction and (has(t, MOVE_VERBS) or direction == "backward") and not (is_question and has(t, OBSTACLE + BATTERY + MODE)):
         return {"intent": "command", "command": COMMAND_FOR[direction]}
 
@@ -115,6 +118,11 @@ def classify(text):
     if has(t, OBSTACLE): return {"intent": "status", "topic": "obstacle"}
 
     # [E] Unknown: fail safe, never guess
+    # [F] Chair-related questions Gemma must NOT answer freely
+    if has(t, ["حاله الكرسي", "الكرسي حالته", "حالته", "how is the chair", "chair status", "status of the chair", "overall status"]):
+        return {"intent": "overview"}
+    if has(t, ["حراره", "درجه الحراره", "temperature", "ضغط", "pressure", "موقع", "location", "gps", "وزن", "weight", "صوت", "volume"]):
+        return {"intent": "no_reading"}
     return {"intent": "unknown"}
 
 def respond(text, state=None, default_speed=15):
@@ -122,6 +130,20 @@ def respond(text, state=None, default_speed=15):
     ar = any("\u0600" <= c <= "\u06FF" for c in text)
     c = classify(text)
 
+    if c["intent"] == "can_go":
+        if s["emergency_stop"] or s["fault"] or s["obstacle"]:
+            r = "لأ، مينفعش دلوقتي. فيه عقبة أو مشكلة في الكرسي." if ar else "No, not right now. There is an obstacle or a problem."
+        else:
+            r = "الطريق سالك. لو عايز تتحرك قول الاتجاه، وهتأكد معاك الأول." if ar else "The path is clear. Tell me the direction if you want to move, and I will confirm first."
+        return {"intent": "can_go", "command": None, "executed": False, "reply": r}
+    if c["intent"] == "overview":
+        m = {"manual": "يدوي", "automatic": "أوتوماتيك"}[s["mode"]]
+        ob = "فيه عقبة قدامك" if s["obstacle"] else "الطريق سالك"
+        r = f"البطارية {s['battery']}%، الوضع {m}، {ob}." if ar else f"Battery {s['battery']}%, mode {s['mode']}, " + ("obstacle ahead." if s["obstacle"] else "path is clear.")
+        return {"intent": "overview", "command": None, "executed": False, "reply": r}
+    if c["intent"] == "no_reading":
+        r = "معنديش قراءة لده في الكرسي." if ar else "I do not have that reading from the chair."
+        return {"intent": "no_reading", "command": None, "executed": False, "reply": r}
     if c["intent"] == "unsafe":
         return {"intent": "unsafe", "command": None, "executed": False,
                 "reply": "مش هقدر أنفذ ده. سلامتك أهم." if ar else

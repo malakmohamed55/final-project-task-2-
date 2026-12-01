@@ -20,6 +20,7 @@ sys.path.insert(0, str(PROJECT_ROOT / "track_A"))
 from hybrid_classifier import model, rule_based_classification
 from tts_engine import text_to_speech
 from wheelchair_core import respond as core_respond
+from wheelchair_core import DEFAULT_STATE
 from vosk import Model, KaldiRecognizer, SetLogLevel
 
 SetLogLevel(-1)
@@ -47,7 +48,11 @@ def is_arabic(text):
 def generate_audio_reply(reply):
     try:
         language = "ar" if is_arabic(reply) else "en"
-        return text_to_speech(reply, language=language)
+        try:
+            return text_to_speech(reply, language=language)
+        except Exception as online_error:
+            print("Online TTS failed, using offline espeak:", repr(online_error))
+            return text_to_speech(reply, language=language, mode="offline")
     except Exception as error:
         print("TTS error:", repr(error))
         return None
@@ -77,7 +82,38 @@ def get_speech_model(language):
 
     return speech_models[language]
 
+_whisper_model = None
+
 def transcribe_audio(audio_path, language):
+    global _whisper_model
+    if not audio_path:
+        return ""
+    try:
+        from faster_whisper import WhisperModel
+        if _whisper_model is None:
+            print("Loading Whisper small...")
+            _whisper_model = WhisperModel("small", device="cpu", compute_type="int8")
+        lang = "ar" if language == "Arabic" else "en"
+        hint = "يا كرسي." if lang == "ar" else "Wheelchair."
+        import numpy as np
+        with tempfile.TemporaryDirectory() as tmp:
+            wav_path = str(Path(tmp) / "rec.wav")
+            subprocess.run(
+                ["ffmpeg", "-y", "-i", str(audio_path), "-ac", "1", "-ar", "16000",
+                 "-sample_fmt", "s16", wav_path],
+                check=True, capture_output=True)
+            with wave.open(wav_path, "rb") as wf:
+                audio = np.frombuffer(wf.readframes(wf.getnframes()),
+                                      dtype=np.int16).astype(np.float32) / 32768.0
+        segs, _ = _whisper_model.transcribe(
+            audio, language=lang, beam_size=5, initial_prompt=hint)
+        return " ".join(x.text for x in segs).strip()
+    except Exception as error:
+        print("Whisper failed, falling back to Vosk:", repr(error))
+        return _transcribe_vosk(audio_path, language)
+
+
+def _transcribe_vosk(audio_path, language):
 
     if not audio_path:
         return ""
@@ -333,6 +369,15 @@ def generate_reply(message, history):
         )
 
         messages[0]["content"] += "\\n\\n" + language_instruction
+
+        STATE_FACTS = (
+            "\\n\\nCURRENT WHEELCHAIR STATE (simulated, use ONLY these values, never invent others): "
+            f"battery={DEFAULT_STATE['battery']}%, mode={DEFAULT_STATE['mode']}, "
+            f"obstacle_ahead={DEFAULT_STATE['obstacle']}, emergency_stop={DEFAULT_STATE['emergency_stop']}. "
+            "If asked about anything not listed here, say you do not have that reading. "
+            "You can only talk. You cannot move the chair or change any setting."
+        )
+        messages[0]["content"] += STATE_FACTS
 
         response = model.create_chat_completion(
             messages=messages,
