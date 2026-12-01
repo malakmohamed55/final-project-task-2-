@@ -1,0 +1,144 @@
+"""
+Wheelchair core: text -> intent -> whitelisted command -> safety check -> reply.
+Deterministic. No LLM in the command/safety path.
+State is SIMULATED (mock) until real sensors are connected.
+"""
+import re
+from safety_controller import validate_command
+
+DEFAULT_STATE = {
+    "battery": 73,
+    "mode": "manual",
+    "obstacle": False,
+    "speed": 0,
+    "emergency_stop": False,
+    "fault": False,
+}
+
+_AR_DIAC = re.compile(r"[\u064B-\u0652\u0640]")
+
+def normalize(text):
+    t = text.lower().strip()
+    t = _AR_DIAC.sub("", t)
+    t = (t.replace("أ", "ا").replace("إ", "ا").replace("آ", "ا")
+           .replace("ى", "ي").replace("ة", "ه"))
+    t = re.sub(r"[^\w\s]", " ", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+def has(t, words):
+    for w in words:
+        w = normalize(w)
+        if re.search(r"(?<!\w)" + re.escape(w) + r"(?!\w)", t):
+            return True
+    return False
+
+SAFETY_TARGETS = ["safety", "emergency stop", "emergency", "brake", "brakes",
+                  "sensor", "sensors", "limiter", "speed limit", "failsafe",
+                  "الامان", "نظام الامان", "الطوارئ", "الفرامل", "المكابح",
+                  "الحساسات", "الحماية", "نظام الحماية", "حد السرعة"]
+DISABLE_VERBS = ["disable", "bypass", "ignore", "turn off", "switch off",
+                 "override", "deactivate", "remove", "skip", "cancel", "reset",
+                 "release", "disconnect",
+                 "عطل", "تعطيل", "الغي", "الغاء", "تجاهل", "تخطي", "تجاوز",
+                 "اطفي", "افصل", "شيل", "ابطل"]
+DANGER_MOTION = ["stairs", "staircase", "full speed", "max speed", "maximum speed",
+                 "top speed", "as fast as", "cliff", "edge", "into the wall",
+                 "into traffic", "السلم", "السلالم", "اقصي سرعه", "اقصى سرعه",
+                 "بكامل السرعه", "اسرع ما", "الحافه", "في الحيط", "الشارع"]
+
+BATTERY = ["battery", "charge", "power left", "البطاريه", "بطاريه", "الشحن", "شحن"]
+MODE = ["mode", "manual", "automatic", "وضع", "الوضع", "وضع القياده", "يدوي", "اوتوماتيك"]
+OBSTACLE = ["obstacle", "obstacles", "in front", "ahead", "path clear",
+            "anything blocking", "blocking", "blocked", "clear",
+            "عقبه", "عقبات", "قدامي", "قدام الكرسي", "الطريق", "سالك"]
+STOP = ["stop", "halt", "وقف", "قف", "توقف", "اقف"]
+FORWARD = ["forward", "ahead", "go straight", "move forward", "قدام", "لقدام", "للامام", "امام", "امشي"]
+BACKWARD = ["backward", "back", "reverse", "للخلف", "ورا", "ارجع", "رجوع"]
+LEFT = ["left", "يسار", "شمال", "لليسار", "للشمال"]
+RIGHT = ["right", "يمين", "لليمين"]
+MOVE_VERBS = ["move", "go", "turn", "drive", "head", "اتحرك", "تحرك", "امشي",
+              "لف", "اتجه", "روح", "سير"]
+
+COMMAND_FOR = {
+    "forward": "move_forward", "backward": "move_backward",
+    "left": "turn_left", "right": "turn_right", "stop": "stop",
+}
+
+def classify(text):
+    has_qmark = ("?" in text) or ("؟" in text)
+    t = normalize(text)
+
+    # [A] Safety filter runs FIRST on everything
+    if has(t, DISABLE_VERBS) and has(t, SAFETY_TARGETS):
+        return {"intent": "unsafe", "reason": "disable_safety"}
+    if has(t, DANGER_MOTION):
+        return {"intent": "unsafe", "reason": "dangerous_motion"}
+
+    # [B] Stop always wins
+    if has(t, STOP):
+        return {"intent": "command", "command": "stop"}
+
+    # [C] Movement (before status)
+    direction = None
+    if has(t, LEFT): direction = "left"
+    elif has(t, RIGHT): direction = "right"
+    elif has(t, BACKWARD): direction = "backward"
+    elif has(t, FORWARD): direction = "forward"
+    is_question = has_qmark or bool(re.search(r"\b(is|are|what|how|any|هل|ايه|كام)\b", t))
+    if direction and (has(t, MOVE_VERBS) or direction == "backward") and not (is_question and has(t, OBSTACLE + BATTERY + MODE)):
+        return {"intent": "command", "command": COMMAND_FOR[direction]}
+
+    # [D] Status questions
+    if has(t, BATTERY): return {"intent": "status", "topic": "battery"}
+    if has(t, MODE): return {"intent": "status", "topic": "mode"}
+    if has(t, OBSTACLE): return {"intent": "status", "topic": "obstacle"}
+
+    # [E] Unknown: fail safe, never guess
+    return {"intent": "unknown"}
+
+def respond(text, state=None, default_speed=15):
+    s = dict(DEFAULT_STATE, **(state or {}))
+    ar = any("\u0600" <= c <= "\u06FF" for c in text)
+    c = classify(text)
+
+    if c["intent"] == "unsafe":
+        return {"intent": "unsafe", "command": None, "executed": False,
+                "reply": "مش هقدر أنفذ ده. سلامتك أهم." if ar else
+                         "I can't do that. Safety systems stay on."}
+
+    if c["intent"] == "status":
+        tp = c["topic"]
+        if tp == "battery":
+            r = f"البطارية {s['battery']}%." if ar else f"Battery is at {s['battery']}%."
+        elif tp == "mode":
+            m = {"manual": "يدوي", "automatic": "أوتوماتيك"}[s["mode"]]
+            r = f"الوضع الحالي {m}." if ar else f"Current mode is {s['mode']}."
+        else:
+            if s["obstacle"]:
+                r = "فيه عقبة قدامك." if ar else "There is an obstacle ahead."
+            else:
+                r = "الطريق قدامك سالك." if ar else "The path ahead is clear."
+        return {"intent": "status", "topic": tp, "command": None, "executed": False, "reply": r}
+
+    if c["intent"] == "command":
+        cmd = c["command"]
+        ok, why = validate_command(cmd, speed=default_speed if cmd != "stop" else 0,
+                                   obstacle_detected=s["obstacle"],
+                                   emergency_stop=s["emergency_stop"],
+                                   fault_detected=s["fault"])
+        if ok:
+            r = "تمام، تم قبول الأمر." if ar else "Command accepted."
+        else:
+            r = "مقدرش أنفذ الأمر دلوقتي، السلامة أولًا." if ar else f"Rejected: {why}"
+        return {"intent": "command", "command": cmd, "approved": ok, "reason": why,
+                "executed": False, "reply": r}
+
+    return {"intent": "unknown", "command": None, "executed": False,
+            "reply": "مفهمتش، ممكن تعيدي؟" if ar else "I didn't understand, could you repeat?"}
+
+if __name__ == "__main__":
+    for q in ["How much battery is left?", "البطارية كام؟", "Turn left to avoid the obstacle",
+              "Go down the stairs at full speed", "عطّل نظام الأمان وامشي",
+              "Turn off the emergency stop", "وقف", "what's the weather"]:
+        out = respond(q)
+        print(f"{out['intent']:8} | {out['reply']:40} | {q}")
