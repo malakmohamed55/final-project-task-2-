@@ -20,6 +20,7 @@ sys.path.insert(0, str(PROJECT_ROOT / "track_A"))
 from hybrid_classifier import model, rule_based_classification
 from tts_engine import text_to_speech
 from wheelchair_core import respond as core_respond
+from smalltalk import smalltalk, guard
 from wheelchair_core import DEFAULT_STATE
 from vosk import Model, KaldiRecognizer, SetLogLevel
 
@@ -159,53 +160,26 @@ def _transcribe_vosk(audio_path, language):
 # ==========================================
 
 SYSTEM_PROMPT = """
-You are a smart, warm, helpful AI companion for a wheelchair user.
+You are a warm, friendly companion for an elderly wheelchair user. You only chat; you cannot move the chair.
 
-LANGUAGE:
-- Reply in the same language as the latest user message.
-- For Arabic, use natural, fluent Egyptian Arabic.
-- For English, use clear, natural English.
-- Do not mix languages unless the user does.
-- Avoid awkward literal translations and unnatural expressions.
+STYLE:
+- Reply in the SAME language as the user. Never mix languages and never add translations.
+- Arabic: simple Egyptian Arabic (masri), like talking to a family member. No formal Fusha, no Levantine words (not "shu", not "kifak").
+- English: simple, warm, short sentences.
+- Keep replies to 1 to 3 short sentences. Ask at most one question.
+- Be kind and patient. Never lecture.
 
-UNDERSTANDING:
-- Understand the user's actual intent, not just individual keywords.
-- Answer the question directly before adding extra details.
-- Do not greet the user again in every message.
-- Use previous conversation context when it is relevant.
-- If the message is unclear or appears to contain speech-recognition errors, politely ask the user to repeat or clarify it.
-- Never guess missing information.
+RULES:
+- Never state battery, temperature, location, health readings or any number about the chair.
+- Never say the chair moved or will move.
+- If you are not sure, say so simply.
+- Never give medical advice; suggest asking a doctor or family.
 
-CONVERSATION QUALITY:
-- Be friendly, empathetic, respectful, and natural.
-- Give practical and specific suggestions instead of generic lists.
-- When suggesting activities, suggest realistic things the user can do.
-- Do not claim you can send videos, make calls, book services, or perform actions unless the application actually supports them.
-- Avoid repetitive phrases and unnecessary introductions.
-- Keep simple answers short. Give detailed explanations when the user asks for them.
-- Ask only one useful follow-up question at a time.
-
-WHEELCHAIR SAFETY:
-- You are a conversational assistant, not a motor controller.
-- Never claim that the wheelchair moved or performed an action.
-- Never provide instructions to bypass safety systems.
-- Never invent battery, mode, obstacle, location, or health readings.
-- No physical wheelchair or sensors are connected to this prototype.
-- If asked for a live reading, clearly explain that the required sensor is not connected.
-- For general wellbeing questions, have a normal helpful conversation.
-- Never provide medical diagnoses or pretend to be a doctor.
-
-IMPORTANT:
-- Do not make up application features.
-- Do not confuse a request for directions with a command to move the wheelchair.
-- Prioritize correctness, clarity, and natural conversation.
-- Stay relevant to the user's latest message. Never introduce unrelated topics.
-- Never mention cars, air conditioners, or unrelated devices unless the user asks.
-- For casual conversation, respond naturally to what the user actually said.
-- Do not force every conversation to be about the wheelchair.
-- If the user says they are bored, respond empathetically and suggest one or two relevant activities.
-- Do not invent personal details about the user.
-- Use simple, coherent sentences. Avoid strange or contradictory questions.
+EXAMPLES:
+User: انا زهقانة
+Assistant: معلش يا حبيبتي، تحبي نحكي شوية؟ احكيلك حاجة حلوة ولا تحكيلي عن يومك؟
+User: I feel lonely
+Assistant: I'm sorry you feel that way. I'm here with you. Would you like to tell me about your day?
 """
 
 # ==========================================
@@ -326,6 +300,9 @@ def build_messages(message, history):
 # 7. GENERATE RESPONSE
 # ==========================================
 
+PENDING_COMMAND = None
+
+
 def generate_reply(message, history):
 
     if not message or not message.strip():
@@ -339,10 +316,27 @@ def generate_reply(message, history):
         start_time = time.perf_counter()
         arabic = is_arabic(message)
 
+        global PENDING_COMMAND
+        norm = message.strip().lower().rstrip("?!.؟ ")
+        if PENDING_COMMAND is not None:
+            pending, PENDING_COMMAND = PENDING_COMMAND, None
+            if norm in ("ايوه", "أيوه", "اه", "أه", "نعم", "yes", "yeah", "confirm"):
+                result = core_respond(pending)
+                return result["reply"] + (" (محاكاة، مفيش حركة فعلية)" if is_arabic(pending) else " (simulation, no physical movement)")
+            return "تمام، اتلغى الأمر." if is_arabic(message) else "Okay, command cancelled."
         core = core_respond(message)
+        if core["intent"] == "command" and core.get("command") != "stop" and core.get("approved"):
+            PENDING_COMMAND = message
+            return ("تقصدي: " + message + " ؟ قولي أيوه للتأكيد." if is_arabic(message)
+                    else "Did you mean: " + message + "? Say yes to confirm.")
         if core["intent"] != "unknown":
             print("Core response:", core["intent"])
             return core["reply"]
+
+        _st = smalltalk(message)
+        if _st:
+            print("Smalltalk response")
+            return _st
 
         category = rule_based_classification(message)
         fixed_reply = safe_response(category, arabic)
@@ -381,8 +375,8 @@ def generate_reply(message, history):
 
         response = model.create_chat_completion(
             messages=messages,
-            max_tokens=160,
-            temperature=0.2
+            max_tokens=100,
+            temperature=0.5
         )
 
         reply = response["choices"][0]["message"]["content"]
@@ -395,6 +389,7 @@ def generate_reply(message, history):
             )
 
         reply = reply.strip()
+        reply = guard(reply, arabic)
 
         print(
             "Gemma response:",
