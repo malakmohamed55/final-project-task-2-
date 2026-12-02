@@ -1,51 +1,72 @@
-# Track D – Whisper Dataset and Experimental Results
+# Track D – Speech Recognition Dataset and Experimental Report
 
 ## 1. Objective
 
-The objective of this experiment is to evaluate Whisper Tiny and Whisper Base for recognizing voice commands in Arabic and English.
+The objective of Track D is to evaluate speech recognition models for Arabic and English wheelchair voice commands under clean, mixed-language, and noisy recording conditions.
 
-The evaluation focuses on:
+The experiments compare:
+- Whisper Tiny
+- Whisper Base
+- Whisper Small
+
+The evaluation considers:
 - Word Error Rate (WER)
-- Average Processing Time
+- Command Accuracy
+- Average Processing Latency
+- P95 Latency, where available
+- The effect of using a recognition prompt
 
 ## 2. Dataset Description
 
-The benchmark dataset contains 8 audio samples:
-- 4 Arabic recordings.
-- 4 English recordings.
+The dataset contains 24 unique audio recordings:
 
-Each recording was tested using both Whisper Tiny and Whisper Base, resulting in 16 model executions.
+| Dataset group | Samples | IDs |
+|---|---:|---|
+| Arabic | 4 | AR01–AR04 |
+| English | 4 | EN01–EN04 |
+| Mixed-language | 8 | MX1–MX8 |
+| Noisy | 8 | NZ1–NZ8 |
+| **Total** | **24** | |
 
-The tested command categories include:
-- Move Forward
-- Move Backward
-- Battery Level
-- Current Mode
-- Emergency Stop
+The Arabic and English recordings were evaluated under four noise conditions:
+- Clean
+- 5 dB
+- 10 dB
+- 20 dB
+
+The mixed-language and noisy recordings were evaluated using Base, Tiny, and Small models. Base and Tiny were tested with and without the prompt setting. Small was also tested with and without the prompt setting.
+
+Repeated model runs and noise conditions are evaluations of the same recordings, not additional unique audio samples.
 
 ## 3. Evaluation Metrics
 
 ### Word Error Rate (WER)
 
-WER measures the difference between the expected transcription and the recognized text.
+WER measures the difference between the reference transcription and the recognized transcription.
 
 WER = (Substitutions + Deletions + Insertions) / Number of Reference Words
 
-A lower WER indicates better transcription performance.
+Lower WER indicates better transcription similarity.
 
-### Processing Time
+WER can exceed 1.0 (100%) when insertions are numerous. It is not a percentage accuracy score and should not be interpreted as one.
 
-Processing time measures how long the model takes to process an audio recording. Lower values indicate faster processing.
+### Command Accuracy
 
-### WER-Derived Score
+Command Accuracy measures the proportion of evaluated commands correctly recognized according to the expected command.
 
-For visualization only, a derived score was calculated as:
+It is reported separately from WER because a transcription can contain word errors while still expressing the correct command, or appear similar while producing an incorrect command.
 
-WER-Derived Score = (1 - WER) × 100
+### Processing Latency
 
-This is a mathematical transformation of WER, not a true command accuracy or intent recognition metric.
+Average latency measures the average processing time per recording. P95 latency represents the 95th percentile when available.
 
-## 4. Experimental Results
+### Prompt Setting
+
+The `prompt` column indicates whether the prompt setting was enabled (`True`) or disabled (`False`) during the experiment.
+
+## 4. Original Arabic and English Benchmark
+
+The original benchmark tested 8 recordings using Whisper Base and Tiny, producing 16 model executions.
 
 | Language | Model | Average WER | Average Processing Time |
 |---|---|---:|---:|
@@ -54,75 +75,159 @@ This is a mathematical transformation of WER, not a true command accuracy or int
 | English | Base | 55.95% | 2.36 s |
 | English | Tiny | 100.00% | 1.34 s |
 
-## 5. Results Analysis
+### Analysis
 
-### Arabic Results
+- Tiny was faster than Base in both languages.
+- Tiny achieved slightly lower WER than Base on the original Arabic samples.
+- Base achieved lower WER than Tiny on the original English samples.
+- These results are preliminary because the original benchmark contains only four recordings per language.
 
-Whisper Tiny achieved a slightly lower WER than Whisper Base:
-- Tiny: 83.93%
-- Base: 86.01%
+## 5. Mixed and Noisy Evaluation: Base and Tiny
 
-Tiny was also faster, with an average processing time of 1.72 seconds compared to 3.24 seconds for Base.
+The detailed evaluation contains 64 rows: 8 mixed samples and 8 noisy samples evaluated with two models and two prompt settings.
 
-### English Results
+### Results
 
-Whisper Base achieved a lower WER than Whisper Tiny:
-- Base: 55.95%
-- Tiny: 100.00%
+| Model | Prompt | Group | WER | Command Accuracy | Avg Latency | P95 Latency |
+|---|---|---|---:|---:|---:|---:|
+| Base | No | Mixed | 83.3% | 12.5% | 1.992 s | 2.062 s |
+| Base | No | Noisy | 108.6% | 25.0% | 2.452 s | 4.510 s |
+| Base | Yes | Mixed | 84.4% | 25.0% | 1.929 s | 2.015 s |
+| Base | Yes | Noisy | 78.0% | 62.5% | 6.964 s | 16.939 s |
+| Tiny | No | Mixed | 120.8% | 12.5% | 1.430 s | 2.183 s |
+| Tiny | No | Noisy | 121.1% | 12.5% | 1.808 s | 2.987 s |
+| Tiny | Yes | Mixed | 128.1% | 37.5% | 1.030 s | 1.672 s |
+| Tiny | Yes | Noisy | 87.8% | 25.0% | 1.162 s | 3.575 s |
 
-However, Tiny was faster:
-- Tiny: 1.34 seconds
-- Base: 2.36 seconds
+### Analysis
 
-## 6. Visualizations
+- Base with prompt achieved the highest command accuracy on the noisy group (62.5%).
+- Tiny with prompt achieved the lowest average latency on the mixed group (1.030 s).
+- Prompting improved some command accuracy results, but did not improve every WER or latency result.
+- Base with prompt on noisy samples had a high P95 latency of 16.939 seconds, so its average latency alone does not represent its worst-case response time.
 
-The following graphs summarize the experimental results:
+## 6. Mixed and Noisy Evaluation: Small
 
-- `results/wer_comparison.png`
-- `results/processing_time_comparison.png`
-- `results/accuracy_vs_speed.png`
+The Small model evaluation contains 32 rows: 8 mixed samples and 8 noisy samples, each tested with and without the prompt setting.
 
-The accuracy-versus-speed visualization uses the WER-derived score described above. It must not be interpreted as actual command accuracy.
+| Model | Prompt | Group | WER | Command Accuracy | Avg Latency | P95 Latency |
+|---|---|---|---:|---:|---:|---:|
+| Small | No | Mixed | 78.1% | 12.5% | 6.248 s | 6.310 s |
+| Small | No | Noisy | 110.0% | 25.0% | 4.251 s | 7.628 s |
+| Small | Yes | Mixed | 71.9% | 25.0% | 6.144 s | 6.348 s |
+| Small | Yes | Noisy | 42.6% | 37.5% | 3.348 s | 3.727 s |
 
-## 7. Discussion
+### Analysis
 
-The preliminary results reveal a trade-off between recognition performance and processing speed.
+- Small with prompt achieved the lowest WER in the noisy group (42.6%) among the reported mixed/noisy model configurations.
+- Its command accuracy in that group was 37.5%.
+- Small was slower than Tiny in these experiments.
+- Better transcription similarity does not automatically mean safe or correct wheelchair command execution.
 
-Whisper Tiny was faster in both languages. However, Whisper Base performed better on the English samples, while Tiny achieved a slightly lower WER on the Arabic samples.
+## 7. Arabic and English Evaluation Under Different Noise Conditions
 
-Neither model can be considered the best choice for all tested conditions based on this small dataset.
+The STT evaluation contains 128 result rows:
+- 4 Arabic recordings
+- 4 English recordings
+- 4 noise conditions
+- 2 models
+- 2 prompt settings
 
-## 8. Limitations
+The following table reports WER, command accuracy, and average latency for each condition.
 
-The current benchmark is preliminary and contains only four recordings per language.
+| Model | Prompt | Language | Noise | WER | Command Accuracy | Avg Latency |
+|---|---|---|---|---:|---:|---:|
+| Base | No | Arabic | 10 dB | 96.4% | 0% | 3.435 s |
+| Base | No | Arabic | 20 dB | 88.1% | 25% | 1.275 s |
+| Base | No | Arabic | 5 dB | 96.4% | 0% | 3.622 s |
+| Base | No | Arabic | Clean | 92.3% | 25% | 1.362 s |
+| Base | No | English | 10 dB | 80.2% | 75% | 1.822 s |
+| Base | No | English | 20 dB | 78.1% | 100% | 1.852 s |
+| Base | No | English | 5 dB | 76.0% | 50% | 1.700 s |
+| Base | No | English | Clean | 38.5% | 100% | 1.775 s |
+| Base | Yes | Arabic | 10 dB | 33.0% | 50% | 2.045 s |
+| Base | Yes | Arabic | 20 dB | 61.6% | 25% | 7.528 s |
+| Base | Yes | Arabic | 5 dB | 40.8% | 50% | 5.192 s |
+| Base | Yes | Arabic | Clean | 28.9% | 50% | 1.472 s |
+| Base | Yes | English | 10 dB | 49.0% | 100% | 7.038 s |
+| Base | Yes | English | 20 dB | 57.3% | 100% | 4.642 s |
+| Base | Yes | English | 5 dB | 24.0% | 75% | 1.865 s |
+| Base | Yes | English | Clean | 3.1% | 100% | 3.065 s |
+| Tiny | No | Arabic | 10 dB | 70.5% | 50% | 2.105 s |
+| Tiny | No | Arabic | 20 dB | 88.1% | 0% | 2.282 s |
+| Tiny | No | Arabic | 5 dB | 89.3% | 25% | 2.668 s |
+| Tiny | No | Arabic | Clean | 81.8% | 25% | 1.230 s |
+| Tiny | No | English | 10 dB | 99.0% | 75% | 0.922 s |
+| Tiny | No | English | 20 dB | 149.0% | 50% | 1.217 s |
+| Tiny | No | English | 5 dB | 119.8% | 50% | 1.115 s |
+| Tiny | No | English | Clean | 90.6% | 75% | 1.370 s |
+| Tiny | Yes | Arabic | 10 dB | 46.1% | 100% | 1.037 s |
+| Tiny | Yes | Arabic | 20 dB | 25.3% | 75% | 0.650 s |
+| Tiny | Yes | Arabic | 5 dB | 54.5% | 50% | 0.665 s |
+| Tiny | Yes | Arabic | Clean | 28.9% | 50% | 0.720 s |
+| Tiny | Yes | English | 10 dB | 35.4% | 100% | 1.220 s |
+| Tiny | Yes | English | 20 dB | 24.0% | 100% | 1.212 s |
+| Tiny | Yes | English | 5 dB | 44.8% | 75% | 2.333 s |
+| Tiny | Yes | English | Clean | 3.1% | 100% | 2.018 s |
 
-The results may be affected by individual speakers, pronunciation, recording conditions, background noise, and microphone quality.
+### Analysis
 
-Mixed-language utterances and controlled noisy-room conditions were not evaluated in this benchmark.
+- The prompt setting improved several Arabic and English WER results.
+- Tiny with prompt achieved 100% command accuracy in some English and Arabic noise conditions, but not all.
+- Base with prompt achieved 100% command accuracy in several English conditions.
+- Results vary significantly by language, noise level, and prompt setting.
+- These per-condition results are based on four recordings per language and should not be generalized to all speakers or environments.
 
-Further experiments with a larger and more diverse dataset are required.
+## 8. Overall Findings
 
-The current WER results measure transcription similarity only. They do not prove that wheelchair commands can be executed safely.
+1. No single model was consistently best across all languages and recording conditions.
+2. Tiny generally offered lower processing latency, especially in the mixed/noisy evaluation.
+3. Small with prompt produced the lowest reported WER in the noisy group, but its command accuracy remained below the required target.
+4. Prompting sometimes improved recognition, but could also increase latency substantially.
+5. The results show that speech recognition quality and command correctness must be evaluated separately.
 
-The tests were not conducted on a Raspberry Pi 5 or a physical wheelchair.
+## 9. Requirements and Limitations
 
-## 9. Conclusion
+The project target includes at least 95% correct status/command responses and a response time below two seconds.
 
-Whisper Tiny demonstrated lower processing time for both Arabic and English.
+The current Track D results do not demonstrate that these targets have been achieved:
+- Command accuracy is below 95% in the reported mixed/noisy experiments.
+- Some configurations have average or P95 latency above two seconds.
+- WER is high in several conditions.
+- No physical wheelchair or Raspberry Pi 5 evaluation was performed.
+- These experiments evaluate recorded audio, not continuous live microphone operation.
+- A successful transcription does not prove that a command is safe to execute.
 
-Whisper Base achieved better English transcription results, while Whisper Tiny achieved slightly better Arabic results.
-
-Additional testing is required before selecting a final speech recognition model for the voice-controlled wheelchair system.
+All results should be treated as software-level experiments on the available computing environment. Hardware integration and real-world validation remain pending.
 
 ## 10. Output Files
 
 | File | Description |
 |---|---|
-| `results.csv` | Original benchmark dataset |
-| `individual_wer.csv` | WER for individual experiments |
-| `model_comparison.csv` | Average model comparison |
-| `analyze_results.py` | WER calculation and result analysis |
-| `visualize_results.py` | Graph generation script |
-| `wer_comparison.png` | WER comparison graph |
-| `processing_time_comparison.png` | Processing time comparison graph |
-| `accuracy_vs_speed.png` | WER-derived score versus processing time graph |
+| `results/results.csv` | Original benchmark results |
+| `results/individual_wer.csv` | Individual WER results from the original benchmark |
+| `results/model_comparison.csv` | Original Tiny/Base comparison |
+| `results/real_eval_details.csv` | Detailed Base/Tiny mixed and noisy results |
+| `results/real_eval_summary.csv` | Base/Tiny mixed and noisy summary |
+| `results/real_eval_small_details.csv` | Detailed Small mixed and noisy results |
+| `results/real_eval_small_summary.csv` | Small mixed and noisy summary |
+| `results/stt_eval_details.csv` | Detailed Arabic/English noise evaluation |
+| `results/stt_eval_summary.csv` | Arabic/English noise evaluation summary |
+| `results/analyze_results.py` | Original benchmark analysis script |
+| `results/visualize_results.py` | Original benchmark visualization script |
+| `results/wer_comparison.png` | Original WER comparison graph |
+| `results/processing_time_comparison.png` | Processing-time comparison graph |
+| `results/accuracy_vs_speed.png` | WER-derived score versus processing-time graph |
+| `run_real_eval.py` | Base/Tiny mixed and noisy evaluation script |
+| `run_real_eval_small.py` | Small mixed and noisy evaluation script |
+| `run_stt_eval.py` | Arabic/English noise evaluation script |
+
+## 11. Conclusion
+
+Track D has expanded from an initial 8-recording benchmark to a 24-recording dataset covering Arabic, English, mixed-language, and noisy audio.
+
+The experiments compare Whisper Tiny, Base, and Small under different prompt and noise conditions. The results reveal trade-offs between WER, command accuracy, and processing latency.
+
+No model has yet demonstrated that it meets the project's 95% command-accuracy target across the tested conditions. Further improvements and validation are required before selecting a model for real wheelchair deployment.
+
+The experiments provide a reproducible software-level comparison, but they do not replace Raspberry Pi 5, microphone, speaker, or physical wheelchair testing.
