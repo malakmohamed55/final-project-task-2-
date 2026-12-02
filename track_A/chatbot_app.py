@@ -333,6 +333,18 @@ def generate_reply(message, history):
             print("Core response:", core["intent"])
             return core["reply"]
 
+        chair_related = any(
+            term in message.lower()
+            for term in ("كرسي", "wheelchair", "chair")
+        )
+        if chair_related:
+            print("Clarification requested: unclear wheelchair-related message")
+            return (
+                "معلش، مفهمتش قصدك بخصوص الكرسي. ممكن تعيدي السؤال بوضوح؟"
+                if arabic else
+                "Sorry, I couldn't understand your wheelchair-related request. Could you please repeat it more clearly?"
+            )
+
         _st = smalltalk(message)
         if _st:
             print("Smalltalk response")
@@ -537,4 +549,5 @@ with gr.Blocks(title="AI Wheelchair Companion") as demo:
 # ==========================================
 
 if __name__ == "__main__":
-    demo.launch() 
+    demo.launch()
+    demo.launch()

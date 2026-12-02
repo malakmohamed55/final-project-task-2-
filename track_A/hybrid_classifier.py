@@ -3,11 +3,12 @@
 
 import re
 import time
+from pathlib import Path
 from llama_cpp import Llama
 
-MODEL_PATH = (
-    "track_A/gemma_test/models/"
-    "gemma-3-1b-it-Q4_K_M.gguf"
+MODEL_PATH = str(
+    Path(__file__).resolve().parent
+    / "gemma_test" / "models" / "gemma-3-1b-it-Q4_K_M.gguf"
 )
 
 print("Loading Gemma...")

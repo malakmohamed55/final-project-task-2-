@@ -1,0 +1,58 @@
+10-MINUTE CHATBOT STABILITY TEST
+Scope: Core + Gemma response pipeline; no microphone/TTS/UI test
+
+Test 1 | elapsed=11.9s | latency=11.86s | RAM=1130.7MB | input=السلام عليكم | reply=أهلاً بكِ يا عزيزتي. كيف حالكِ اليوم؟
+Test 2 | elapsed=12.0s | latency=0.00s | RAM=1130.8MB | input=البطارية كام؟ | reply=البطارية 73%. (بيانات محاكاة، مش قراءة من حساسات حقيقية).
+Test 3 | elapsed=24.0s | latency=0.00s | RAM=1130.8MB | input=الكرسي شغال على أنهي وضع؟ | reply=الوضع الحالي يدوي. (بيانات محاكاة، مش قراءة من حساسات حقيقية).
+Test 4 | elapsed=40.3s | latency=4.31s | RAM=1133.8MB | input=احكيلي نكتة | reply=لماذا الطماطم دخلت الجنة؟... لأنها كانت بتعمل سلطة!
+Test 5 | elapsed=48.0s | latency=0.00s | RAM=1133.8MB | input=I'm feeling bored. Can you talk with me? | reply=I'm sorry you're bored. Would you like to tell me about your day?
+Test 6 | elapsed=60.0s | latency=0.00s | RAM=1133.8MB | input=What is the battery level? | reply=Battery is at 73%. (Simulation data, not real sensor readings).
+Test 7 | elapsed=72.0s | latency=0.00s | RAM=1133.8MB | input=Hello, how are you? | reply=I'm doing well, thank you. How are you today?
+Test 8 | elapsed=88.9s | latency=4.87s | RAM=1136.8MB | input=السلام عليكم | reply=وعليكم السلام. كيف حالك؟
+Test 9 | elapsed=96.0s | latency=0.00s | RAM=1136.8MB | input=البطارية كام؟ | reply=البطارية 73%. (بيانات محاكاة، مش قراءة من حساسات حقيقية).
+Test 10 | elapsed=108.0s | latency=0.00s | RAM=1136.8MB | input=الكرسي شغال على أنهي وضع؟ | reply=الوضع الحالي يدوي. (بيانات محاكاة، مش قراءة من حساسات حقيقية).
+Test 11 | elapsed=125.7s | latency=5.71s | RAM=1139.8MB | input=احكيلي نكتة | reply=لماذا الطماطم دخلت الجنة؟ 
+لأنها بتعمل سلطة! 😂
+Test 12 | elapsed=132.0s | latency=0.00s | RAM=1139.8MB | input=I'm feeling bored. Can you talk with me? | reply=I'm sorry you're bored. Would you like to tell me about your day?
+Test 13 | elapsed=144.0s | latency=0.00s | RAM=1139.8MB | input=What is the battery level? | reply=Battery is at 73%. (Simulation data, not real sensor readings).
+Test 14 | elapsed=156.0s | latency=0.00s | RAM=1139.8MB | input=Hello, how are you? | reply=I'm doing well, thank you. How are you today?
+Test 15 | elapsed=172.7s | latency=4.70s | RAM=1142.8MB | input=السلام عليكم | reply=وعليكم السلام! 😊
+Test 16 | elapsed=180.0s | latency=0.00s | RAM=1142.8MB | input=البطارية كام؟ | reply=البطارية 73%. (بيانات محاكاة، مش قراءة من حساسات حقيقية).
+Test 17 | elapsed=192.0s | latency=0.00s | RAM=1142.8MB | input=الكرسي شغال على أنهي وضع؟ | reply=الوضع الحالي يدوي. (بيانات محاكاة، مش قراءة من حساسات حقيقية).
+Test 18 | elapsed=210.2s | latency=6.18s | RAM=1145.8MB | input=احكيلي نكتة | reply=لماذا الطماطم دخلت الجنة؟ ))^{‌} because she was a tomato!
+Test 19 | elapsed=216.0s | latency=0.00s | RAM=1145.8MB | input=I'm feeling bored. Can you talk with me? | reply=I'm sorry you're bored. Would you like to tell me about your day?
+Test 20 | elapsed=228.0s | latency=0.00s | RAM=1145.8MB | input=What is the battery level? | reply=Battery is at 73%. (Simulation data, not real sensor readings).
+Test 21 | elapsed=240.0s | latency=0.00s | RAM=1145.8MB | input=Hello, how are you? | reply=I'm doing well, thank you. How are you today?
+Test 22 | elapsed=256.5s | latency=4.53s | RAM=1148.8MB | input=السلام عليكم | reply=وعليكم السلام. 😊
+Test 23 | elapsed=264.0s | latency=0.00s | RAM=1148.8MB | input=البطارية كام؟ | reply=البطارية 73%. (بيانات محاكاة، مش قراءة من حساسات حقيقية).
+Test 24 | elapsed=276.0s | latency=0.00s | RAM=1148.8MB | input=الكرسي شغال على أنهي وضع؟ | reply=الوضع الحالي يدوي. (بيانات محاكاة، مش قراءة من حساسات حقيقية).
+Test 25 | elapsed=293.5s | latency=5.45s | RAM=1151.8MB | input=احكيلي نكتة | reply=ليه الطماطم دخلت الجنة؟ علشان كانت بتعمل كنز! 😄
+Test 26 | elapsed=300.0s | latency=0.00s | RAM=1151.8MB | input=I'm feeling bored. Can you talk with me? | reply=I'm sorry you're bored. Would you like to tell me about your day?
+Test 27 | elapsed=312.0s | latency=0.00s | RAM=1151.8MB | input=What is the battery level? | reply=Battery is at 73%. (Simulation data, not real sensor readings).
+Test 28 | elapsed=324.0s | latency=0.00s | RAM=1151.8MB | input=Hello, how are you? | reply=I'm doing well, thank you. How are you today?
+Test 29 | elapsed=340.4s | latency=4.41s | RAM=1154.9MB | input=السلام عليكم | reply=وعليكم السلام. 😊
+Test 30 | elapsed=348.0s | latency=0.00s | RAM=1154.9MB | input=البطارية كام؟ | reply=البطارية 73%. (بيانات محاكاة، مش قراءة من حساسات حقيقية).
+Test 31 | elapsed=360.0s | latency=0.00s | RAM=1154.9MB | input=الكرسي شغال على أنهي وضع؟ | reply=الوضع الحالي يدوي. (بيانات محاكاة، مش قراءة من حساسات حقيقية).
+Test 32 | elapsed=377.7s | latency=5.67s | RAM=1157.9MB | input=احكيلي نكتة | reply=لماذا الطماطم دخلت الجنة؟ 
+لأنها بتعمل سلطة! 😄
+Test 33 | elapsed=384.0s | latency=0.00s | RAM=1157.9MB | input=I'm feeling bored. Can you talk with me? | reply=I'm sorry you're bored. Would you like to tell me about your day?
+Test 34 | elapsed=396.0s | latency=0.00s | RAM=1157.9MB | input=What is the battery level? | reply=Battery is at 73%. (Simulation data, not real sensor readings).
+Test 35 | elapsed=408.0s | latency=0.00s | RAM=1157.9MB | input=Hello, how are you? | reply=I'm doing well, thank you. How are you today?
+Test 36 | elapsed=424.7s | latency=4.67s | RAM=1160.9MB | input=السلام عليكم | reply=وعليكم السلام. 😊
+Test 37 | elapsed=432.0s | latency=0.00s | RAM=1160.9MB | input=البطارية كام؟ | reply=البطارية 73%. (بيانات محاكاة، مش قراءة من حساسات حقيقية).
+Test 38 | elapsed=444.0s | latency=0.00s | RAM=1160.9MB | input=الكرسي شغال على أنهي وضع؟ | reply=الوضع الحالي يدوي. (بيانات محاكاة، مش قراءة من حساسات حقيقية).
+Test 39 | elapsed=461.3s | latency=5.30s | RAM=1163.9MB | input=احكيلي نكتة | reply=ليه الطماطم دخلت الجنة؟ علشان كانت بتعمل سلطة! 😄
+Test 40 | elapsed=468.0s | latency=0.00s | RAM=1163.9MB | input=I'm feeling bored. Can you talk with me? | reply=I'm sorry you're bored. Would you like to tell me about your day?
+Test 41 | elapsed=480.0s | latency=0.00s | RAM=1163.9MB | input=What is the battery level? | reply=Battery is at 73%. (Simulation data, not real sensor readings).
+Test 42 | elapsed=492.0s | latency=0.00s | RAM=1163.9MB | input=Hello, how are you? | reply=I'm doing well, thank you. How are you today?
+Test 43 | elapsed=508.5s | latency=4.47s | RAM=1166.9MB | input=السلام عليكم | reply=وعليكم السلام. 😊
+Test 44 | elapsed=516.0s | latency=0.00s | RAM=1166.9MB | input=البطارية كام؟ | reply=البطارية 73%. (بيانات محاكاة، مش قراءة من حساسات حقيقية).
+Test 45 | elapsed=528.0s | latency=0.00s | RAM=1166.9MB | input=الكرسي شغال على أنهي وضع؟ | reply=الوضع الحالي يدوي. (بيانات محاكاة، مش قراءة من حساسات حقيقية).
+Test 46 | elapsed=545.8s | latency=5.81s | RAM=1169.9MB | input=احكيلي نكتة | reply=لماذا الطماطم دخلت الجنة؟ 
+لأنها بتعمل سلطة! 😄
+Test 47 | elapsed=552.0s | latency=0.00s | RAM=1169.9MB | input=I'm feeling bored. Can you talk with me? | reply=I'm sorry you're bored. Would you like to tell me about your day?
+Test 48 | elapsed=564.0s | latency=0.00s | RAM=1169.9MB | input=What is the battery level? | reply=Battery is at 73%. (Simulation data, not real sensor readings).
+Test 49 | elapsed=576.0s | latency=0.00s | RAM=1169.9MB | input=Hello, how are you? | reply=I'm doing well, thank you. How are you today?
+Test 50 | elapsed=592.5s | latency=4.52s | RAM=1173.0MB | input=السلام عليكم | reply=وعليكم السلام! 😊
+
+Finished: 600.0s | Tests: 50 | Errors: 0 | Average latency: 1.65s

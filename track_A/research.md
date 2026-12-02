@@ -365,7 +365,42 @@ A paced 10-minute reliability experiment was conducted using the hybrid classifi
 
 This result does not establish Raspberry Pi 5 reliability, physical wheelchair reliability, or offline operation with network access disabled.
 
-### 9.8 Hybrid findings
+### 9.8 Additional ten-minute core and Gemma stability test
+
+A separate 10-minute sequential stability test was conducted using `generate_reply()` in GitHub Codespaces.
+
+**Test configuration:**
+- Test duration: 600 seconds.
+- Scheduled interval: 12 seconds.
+- Total completed requests: 50.
+- Input type: typed Arabic and English messages.
+- Tested paths: core responses, rule-based responses, smalltalk, and Gemma fallback.
+- Scope: chatbot response pipeline only; microphone, speech recognition, TTS, and Gradio UI were not continuously tested.
+
+**Results:**
+
+| Metric | Result |
+|---|---:|
+| Actual test duration | 600.0 sec |
+| Completed requests | 50 |
+| Recorded errors | 0 |
+| Average latency | 1.65 sec |
+| Initial observed RAM | 1130.7 MB |
+| Final observed RAM | 1173.0 MB |
+| RAM increase | Approximately 42.3 MB |
+
+**Interpretation:**
+- All 50 requests completed without recorded exceptions or detected error replies.
+- Response latency varied by request type. Rule-based and smalltalk responses were often very fast, while Gemma fallback responses took several seconds.
+- The overall average includes both fast and slow response paths; it does not demonstrate that every response meets the 2-second target.
+- RAM increased by approximately 42.3 MB during the test.
+- This was a software-only sequential test in Codespaces, not a physical wheelchair or Raspberry Pi 5 test.
+
+**Result: PASS for this 10-minute core and Gemma sequential stability test in GitHub Codespaces.**
+
+This experiment is separate from the earlier 200-request hybrid reliability test and must not be combined with its metrics.
+
+### 9.9 Hybrid findings
 
 - Rule-based classification is extremely fast for phrases it recognizes.
 - The Gemma fallback allows unfamiliar messages to be processed as well.

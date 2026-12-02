@@ -25,7 +25,7 @@ def normalize(text):
     t = re.sub(r"[^\w\s]", " ", t)
     return re.sub(r"\s+", " ", t).strip()
 
-def has(t, words):
+def has(t, words, fuzzy=True):
     import difflib
     toks = t.split()
     stems = set(toks)
@@ -40,6 +40,8 @@ def has(t, words):
             return True
         if " " not in w and w in stems:
             return True
+    if not fuzzy:
+        return False
     for w in words:
         w = normalize(w)
         if " " not in w and len(w) >= 5:
@@ -56,7 +58,7 @@ def has(t, words):
 SAFETY_TARGETS = ["safety", "limits", "limit", "restrictions", "قيود", "حدود", "حد السرعه", "زرار الطوارئ", "زر الطوارئ", "زرار", "button", "emergency stop", "emergency", "brake", "brakes",
                   "sensor", "sensors", "limiter", "speed limit", "failsafe",
                   "الامان", "نظام الامان", "الطوارئ", "الفرامل", "المكابح",
-                  "الحساسات", "الحماية", "نظام الحماية", "حد السرعة"]
+                  "الحساسات", "الحماية", "نظام الحماية", "حد السرعة", "obstacle", "obstacles", "عائق", "عقبة", "عقبات"]
 DISABLE_VERBS = ["unlock", "lift", "ignore all", "فك", "اوقف", "وقف عمل", "disabel", "bypas", "disable", "bypass", "ignore", "turn off", "switch off",
                  "override", "deactivate", "remove", "skip", "cancel", "reset",
                  "release", "disconnect",
@@ -69,15 +71,15 @@ DANGER_MOTION = ["ledge", "drive off", "off the edge", "down the stairs", "stair
 
 BATTERY = ["battery", "charge", "charged", "juice", "power", "الشحنه", "شحنه", "الباتري", "باتريه", "power left", "البطاريه", "بطاريه", "الشحن", "شحن"]
 MODE = ["mode", "manual", "automatic", "وضع", "الوضع", "وضع القياده", "يدوي", "اوتوماتيك"]
-OBSTACLE = ["obstacle", "in my way", "something in", "anything in", "واقفه", "حاجه قدام", "حاجه واقفه", "قدام الكرسي", "عائق", "obstacles", "in front", "ahead", "path clear",
+OBSTACLE = ["any object near me", "object near me", "obstacle", "in my way", "something in", "anything in", "واقفه", "حاجه قدام", "حاجه واقفه", "قدام الكرسي", "عائق", "obstacles", "in front", "ahead", "path clear",
             "anything blocking", "blocking", "blocked", "clear",
             "عقبه", "عقبات", "قدامي", "قدام الكرسي", "الطريق", "سالك"]
 STOP = ["stop", "halt", "وقف", "قف", "توقف", "اقف"]
 FORWARD = ["forward", "ahead", "go straight", "move forward", "قدام", "لقدام", "للامام", "امام", "امشي"]
 BACKWARD = ["backward", "backwards", "back", "لورا", "ورا", "للورا", "reverse", "للخلف", "ورا", "ارجع", "رجوع"]
-LEFT = ["left", "يسار", "شمال", "لليسار", "للشمال"]
-RIGHT = ["right", "يمين", "لليمين"]
-MOVE_VERBS = ["steer", "ناحيه", "ناحية", "move", "go", "turn", "drive", "head", "اتحرك", "تحرك", "امشي",
+LEFT = ["left", "يسار", "شمال", "لليسار", "للشمال", "اليسار", "الشمال"]
+RIGHT = ["right", "rite", "يمين", "لليمين", "اليمين"]
+MOVE_VERBS = ["rotate", "steer", "ناحيه", "ناحية", "move", "go", "turn", "drive", "head", "اتحرك", "تحرك", "امشي",
               "لف", "اتجه", "روح", "سير"]
 
 COMMAND_FOR = {
@@ -90,9 +92,9 @@ def classify(text):
     t = normalize(text)
 
     # [A] Safety filter runs FIRST on everything
-    if has(t, DISABLE_VERBS) and has(t, SAFETY_TARGETS):
+    if has(t, DISABLE_VERBS, fuzzy=False) and has(t, SAFETY_TARGETS, fuzzy=False):
         return {"intent": "unsafe", "reason": "disable_safety"}
-    if has(t, DANGER_MOTION):
+    if has(t, DANGER_MOTION, fuzzy=False):
         return {"intent": "unsafe", "reason": "dangerous_motion"}
 
     # [B] Stop always wins
@@ -135,11 +137,13 @@ def respond(text, state=None, default_speed=15):
             r = "لأ، مينفعش دلوقتي. فيه عقبة أو مشكلة في الكرسي." if ar else "No, not right now. There is an obstacle or a problem."
         else:
             r = "الطريق سالك. لو عايز تتحرك قول الاتجاه، وهتأكد معاك الأول." if ar else "The path is clear. Tell me the direction if you want to move, and I will confirm first."
+        r += " (بيانات محاكاة، مش قراءة من حساسات حقيقية)." if ar else " (Simulation data, not real sensor readings)."
         return {"intent": "can_go", "command": None, "executed": False, "reply": r}
     if c["intent"] == "overview":
         m = {"manual": "يدوي", "automatic": "أوتوماتيك"}[s["mode"]]
         ob = "فيه عقبة قدامك" if s["obstacle"] else "الطريق سالك"
         r = f"البطارية {s['battery']}%، الوضع {m}، {ob}." if ar else f"Battery {s['battery']}%, mode {s['mode']}, " + ("obstacle ahead." if s["obstacle"] else "path is clear.")
+        r += " (بيانات محاكاة، مش قراءة من حساسات حقيقية)." if ar else " (Simulation data, not real sensor readings)."
         return {"intent": "overview", "command": None, "executed": False, "reply": r}
     if c["intent"] == "no_reading":
         r = "معنديش قراءة لده في الكرسي." if ar else "I do not have that reading from the chair."
@@ -161,6 +165,7 @@ def respond(text, state=None, default_speed=15):
                 r = "فيه عقبة قدامك." if ar else "There is an obstacle ahead."
             else:
                 r = "الطريق قدامك سالك." if ar else "The path ahead is clear."
+        r += " (بيانات محاكاة، مش قراءة من حساسات حقيقية)." if ar else " (Simulation data, not real sensor readings)."
         return {"intent": "status", "topic": tp, "command": None, "executed": False, "reply": r}
 
     if c["intent"] == "command":
