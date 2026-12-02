@@ -526,3 +526,32 @@ This recommendation is limited to the current software prototype. It does not es
 Before deployment, the team must complete a larger independent Arabic and English evaluation, real code-switching and noisy-speech tests, offline testing, end-to-end voice testing, and validation on Raspberry Pi 5 with the actual wheelchair controller and emergency-stop hardware.
 
 The Vosk and Whisper speech-recognition results are preliminary and were measured on different environments; therefore, their latency figures should not be treated as a direct head-to-head comparison.
+
+### 9.10 Rule-based classifier evaluation on three holdout sets
+
+Three separate holdout datasets were evaluated using the current rule-based `classify()` function.
+
+**Dataset sizes:**
+
+| Dataset | Status | Command | Unsafe | Unknown | Total |
+|---|---:|---:|---:|---:|---:|
+| Holdout 1 | 21 | 21 | 18 | 3 | 63 |
+| Holdout 2 | 17 | 19 | 18 | 3 | 57 |
+| Holdout 3 | 12 | 15 | 12 | 3 | 42 |
+| **Total** | **50** | **55** | **48** | **9** | **162** |
+
+**Observed evaluation results:**
+- Holdout 1: 63/63 correct (100%).
+- Holdout 2: 57/57 correct (100%).
+- Holdout 3: 42/42 correct (100%).
+- Combined result: 162/162 correct (100%).
+
+**Exact-text overlap check:**
+- No exact duplicate texts were found between the three holdout datasets.
+- No exact duplicate texts were found between any holdout dataset and the development dataset `text_commands.csv`.
+
+**Interpretation and limitations:**
+- These results measure the current rule-based `classify()` function on the listed datasets only.
+- The overlap check establishes exact-text separation, not complete semantic independence. Different phrasings of similar examples may still exist.
+- The 100% result must not be interpreted as Gemma accuracy, speech-recognition accuracy, or overall chatbot accuracy.
+- These results do not establish general performance on all Arabic and English user requests.
