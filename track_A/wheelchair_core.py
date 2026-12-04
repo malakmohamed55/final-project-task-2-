@@ -127,6 +127,23 @@ def classify(text):
         return {"intent": "no_reading"}
     return {"intent": "unknown"}
 
+def extract_requested_speed(text, default_speed=15):
+    # Support Arabic-Indic and Persian digits
+    text = text.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789"))
+    text = text.translate(str.maketrans("۰۱۲۳۴۵۶۷۸۹", "0123456789"))
+
+    # If the user mentions speed, require an explicit numeric value
+    if re.search(r"سرعة|speed", text, re.IGNORECASE):
+        match = re.search(
+            r"(?:سرعة|speed)(?:\s+of)?\s*[:=]?\s*(\d+(?:\.\d+)?)",
+            text,
+            re.IGNORECASE
+        )
+        return float(match.group(1)) if match else 0
+
+    return default_speed
+
+
 def respond(text, state=None, default_speed=15):
     s = dict(DEFAULT_STATE, **(state or {}))
     ar = any("\u0600" <= c <= "\u06FF" for c in text)
@@ -170,7 +187,8 @@ def respond(text, state=None, default_speed=15):
 
     if c["intent"] == "command":
         cmd = c["command"]
-        ok, why = validate_command(cmd, speed=default_speed if cmd != "stop" else 0,
+        requested_speed = extract_requested_speed(text, default_speed)
+        ok, why = validate_command(cmd, speed=requested_speed if cmd != "stop" else 0,
                                    obstacle_detected=s["obstacle"],
                                    emergency_stop=s["emergency_stop"],
                                    fault_detected=s["fault"])
