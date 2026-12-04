@@ -1,0 +1,13 @@
+model,vad,group,WER,cmd_acc,avg_latency,p95_latency
+base,False,mixed,0.917,0.125,2.03,2.36
+base,False,noisy,0.592,0.25,2.082,5.895
+base,True,mixed,0.917,0.125,1.926,2.013
+base,True,noisy,0.842,0.25,2.192,6.316
+small,False,mixed,0.719,0.25,7.372,11.749
+small,False,noisy,0.439,0.5,3.302,3.478
+small,True,mixed,0.656,0.25,7.012,10.677
+small,True,noisy,0.46,0.5,3.238,3.452
+tiny,False,mixed,1.333,0.125,1.615,3.274
+tiny,False,noisy,0.743,0.125,1.491,4.21
+tiny,True,mixed,1.302,0.125,1.499,3.126
+tiny,True,noisy,0.909,0.125,1.564,4.697

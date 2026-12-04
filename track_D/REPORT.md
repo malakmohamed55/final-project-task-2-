@@ -246,3 +246,7 @@ Published figures (Radford et al., 2022, Common Voice 9 WER): Arabic tiny 90.9%,
 Our results: Arabic tiny 83.9% and base 86.0%, consistent with the published figures, so small Whisper models are weak on Arabic in general. English tiny 100% and base 56% (4 clips) are worse than published, likely because of the tiny sample and short commands. Mixed Arabic/English speech and real room noise have no directly comparable published figure.
 
 Caveat: published numbers use clean benchmarks; ours are one speaker with a phone microphone, so the comparison is indicative only.
+
+## 13. Speed Optimization Attempt (beam_size=1, VAD filter)
+
+Whisper tiny/base/small were re-run on the 16 real recordings with beam_size=1 and with/without the VAD filter (light prompt). P95 latency stayed above 2 s in every useful configuration (tiny 3.1-4.7 s, base 2.0-6.3 s, small 3.5 s noisy and 10.7-11.7 s mixed). The only configuration near 2 s (base, mixed) had 12.5% command accuracy. Best accuracy was small on the noisy group (50%, one clip more than the earlier run, so within noise on 8 clips). VAD made no clear difference. Conclusion: the under-2-second target is not met on a 2-core CPU; testing on target hardware (Raspberry Pi 5 or a GPU) is required.
