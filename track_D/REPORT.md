@@ -231,3 +231,10 @@ The experiments compare Whisper Tiny, Base, and Small under different prompt and
 No model has yet demonstrated that it meets the project's 95% command-accuracy target across the tested conditions. Further improvements and validation are required before selecting a model for real wheelchair deployment.
 
 The experiments provide a reproducible software-level comparison, but they do not replace Raspberry Pi 5, microphone, speaker, or physical wheelchair testing.
+
+### Additional limitations (added before review)
+- Hands-free operation (wake word / voice activity detection) was not implemented or tested; the demo uses push-to-record.
+- The full command-word prompt caused hallucinated commands with Whisper Tiny and Base on real recordings (for example, "stop immediately" was transcribed as "move forward, go back"). Those configurations were rejected for safety. Whisper Small was tested with a light prompt (assistant name only), so its result is not directly comparable to the full-prompt results.
+- The clean-audio improvement from the command prompt (WER 0.86 to 0.16) was measured on the same phrases that appear in the prompt, so it is optimistic.
+- Recordings come from a single speaker with a phone microphone (8 clips per condition); results are indicative, not final.
+- The offline pipeline test ran with network access blocked in software on a connected machine, not on a disconnected device.
