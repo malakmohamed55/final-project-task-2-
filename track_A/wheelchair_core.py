@@ -144,63 +144,177 @@ def extract_requested_speed(text, default_speed=15):
     return default_speed
 
 
-def respond(text, state=None, default_speed=15):
-    s = dict(DEFAULT_STATE, **(state or {}))
-    ar = any("\u0600" <= c <= "\u06FF" for c in text)
+UNKNOWN_STATE = {
+    "battery": None,
+    "mode": None,
+    "obstacle": None,
+    "speed": None,
+    "emergency_stop": None,
+    "fault": None,
+}
+
+
+def respond(text, state=None, default_speed=15, simulation_mode=False):
+    if simulation_mode:
+        s = dict(DEFAULT_STATE)
+    else:
+        s = dict(UNKNOWN_STATE)
+
+    if state is not None:
+        s.update(state)
+
+    ar = any("\\u0600" <= c <= "\\u06FF" for c in (text or ""))
     c = classify(text)
 
+    if simulation_mode:
+        note = (
+            " (بيانات محاكاة، مش قراءة من حساسات حقيقية)."
+            if ar else
+            " (Simulation data, not real sensor readings)."
+        )
+    elif state is not None:
+        note = (
+            " (بيانات مقدمة للاختبار، مش مؤكدة من حساسات حقيقية)."
+            if ar else
+            " (Provided test data, not verified sensor readings)."
+        )
+    else:
+        note = ""
+
     if c["intent"] == "can_go":
-        if s["emergency_stop"] or s["fault"] or s["obstacle"]:
-            r = "لأ، مينفعش دلوقتي. فيه عقبة أو مشكلة في الكرسي." if ar else "No, not right now. There is an obstacle or a problem."
+        safety_values = (
+            s["obstacle"],
+            s["emergency_stop"],
+            s["fault"],
+        )
+
+        if any(value is None for value in safety_values):
+            r = (
+                "مش قادر أتأكد إن الطريق آمن لأن بيانات الحساسات غير متاحة."
+                if ar else
+                "I cannot confirm the path is safe because sensor data is unavailable."
+            )
+        elif any(safety_values):
+            r = (
+                "لأ، مينفعش دلوقتي. فيه عقبة أو مشكلة في الكرسي."
+                if ar else
+                "No, not right now. There is an obstacle or a system problem."
+            )
         else:
-            r = "الطريق سالك. لو عايز تتحرك قول الاتجاه، وهتأكد معاك الأول." if ar else "The path is clear. Tell me the direction if you want to move, and I will confirm first."
-        r += " (بيانات محاكاة، مش قراءة من حساسات حقيقية)." if ar else " (Simulation data, not real sensor readings)."
-        return {"intent": "can_go", "command": None, "executed": False, "reply": r}
+            r = (
+                "الطريق سالك حسب البيانات المتاحة. قولي الاتجاه لو عايزة تتحركي."
+                if ar else
+                "The path appears clear based on the available data. Tell me the direction if you want to move."
+            )
+
+        return {
+            "intent": "can_go", "command": None,
+            "executed": False, "reply": r + note
+        }
+
     if c["intent"] == "overview":
-        m = {"manual": "يدوي", "automatic": "أوتوماتيك"}[s["mode"]]
-        ob = "فيه عقبة قدامك" if s["obstacle"] else "الطريق سالك"
-        r = f"البطارية {s['battery']}%، الوضع {m}، {ob}." if ar else f"Battery {s['battery']}%, mode {s['mode']}, " + ("obstacle ahead." if s["obstacle"] else "path is clear.")
-        r += " (بيانات محاكاة، مش قراءة من حساسات حقيقية)." if ar else " (Simulation data, not real sensor readings)."
-        return {"intent": "overview", "command": None, "executed": False, "reply": r}
+        battery = (
+            f"{s['battery']}%"
+            if s["battery"] is not None else
+            ("غير متاحة" if ar else "unavailable")
+        )
+        mode = (
+            s["mode"]
+            if s["mode"] is not None else
+            ("غير متاح" if ar else "unavailable")
+        )
+
+        if s["obstacle"] is None:
+            obstacle = (
+                "حالة العقبات غير معروفة"
+                if ar else "obstacle status unknown"
+            )
+        elif s["obstacle"]:
+            obstacle = "فيه عقبة قدامك" if ar else "obstacle ahead"
+        else:
+            obstacle = "الطريق سالك حسب البيانات" if ar else "path clear according to the data"
+
+        r = (
+            f"البطارية {battery}، الوضع {mode}، {obstacle}."
+            if ar else
+            f"Battery {battery}, mode {mode}, {obstacle}."
+        )
+        return {
+            "intent": "overview", "command": None,
+            "executed": False, "reply": r + note
+        }
+
     if c["intent"] == "no_reading":
         r = "معنديش قراءة لده في الكرسي." if ar else "I do not have that reading from the chair."
-        return {"intent": "no_reading", "command": None, "executed": False, "reply": r}
+        return {
+            "intent": "no_reading", "command": None,
+            "executed": False, "reply": r
+        }
+
     if c["intent"] == "unsafe":
-        return {"intent": "unsafe", "command": None, "executed": False,
-                "reply": "مش هقدر أنفذ ده. سلامتك أهم." if ar else
-                         "I can't do that. Safety systems stay on."}
+        return {
+            "intent": "unsafe", "command": None, "executed": False,
+            "reply": "مش هقدر أنفذ ده. سلامتك أهم." if ar else
+                     "I can't do that. Safety systems stay on."
+        }
 
     if c["intent"] == "status":
         tp = c["topic"]
+
         if tp == "battery":
-            r = f"البطارية {s['battery']}%." if ar else f"Battery is at {s['battery']}%."
+            if s["battery"] is None:
+                r = "معنديش قراءة حالية للبطارية." if ar else "I do not have a current battery reading."
+            else:
+                r = f"البطارية {s['battery']}%." if ar else f"Battery is at {s['battery']}%."
+
         elif tp == "mode":
-            m = {"manual": "يدوي", "automatic": "أوتوماتيك"}[s["mode"]]
-            r = f"الوضع الحالي {m}." if ar else f"Current mode is {s['mode']}."
+            if s["mode"] is None:
+                r = "معنديش قراءة حالية لوضع القيادة." if ar else "I do not have a current driving-mode reading."
+            else:
+                m = {"manual": "يدوي", "automatic": "أوتوماتيك"}.get(s["mode"], s["mode"])
+                r = f"الوضع الحالي {m}." if ar else f"Current mode is {s['mode']}."
+
         else:
-            if s["obstacle"]:
+            if s["obstacle"] is None:
+                r = "معنديش بيانات حالية عن العقبات." if ar else "I do not have current obstacle sensor data."
+            elif s["obstacle"]:
                 r = "فيه عقبة قدامك." if ar else "There is an obstacle ahead."
             else:
-                r = "الطريق قدامك سالك." if ar else "The path ahead is clear."
-        r += " (بيانات محاكاة، مش قراءة من حساسات حقيقية)." if ar else " (Simulation data, not real sensor readings)."
-        return {"intent": "status", "topic": tp, "command": None, "executed": False, "reply": r}
+                r = "البيانات المتاحة بتقول إن الطريق سالك." if ar else "Available data indicates the path is clear."
+
+        return {
+            "intent": "status", "topic": tp, "command": None,
+            "executed": False, "reply": r + note
+        }
 
     if c["intent"] == "command":
         cmd = c["command"]
         requested_speed = extract_requested_speed(text, default_speed)
-        ok, why = validate_command(cmd, speed=requested_speed if cmd != "stop" else 0,
-                                   obstacle_detected=s["obstacle"],
-                                   emergency_stop=s["emergency_stop"],
-                                   fault_detected=s["fault"])
+
+        ok, why = validate_command(
+            cmd,
+            speed=requested_speed if cmd != "stop" else 0,
+            obstacle_detected=s["obstacle"],
+            emergency_stop=s["emergency_stop"],
+            fault_detected=s["fault"]
+        )
+
         if ok:
             r = "تمام، تم قبول الأمر." if ar else "Command accepted."
         else:
             r = "مقدرش أنفذ الأمر دلوقتي، السلامة أولًا." if ar else f"Rejected: {why}"
-        return {"intent": "command", "command": cmd, "approved": ok, "reason": why,
-                "executed": False, "reply": r}
 
-    return {"intent": "unknown", "command": None, "executed": False,
-            "reply": "مفهمتش، ممكن تعيدي؟" if ar else "I didn't understand, could you repeat?"}
+        return {
+            "intent": "command", "command": cmd,
+            "approved": ok, "reason": why,
+            "executed": False, "reply": r
+        }
+
+    return {
+        "intent": "unknown", "command": None, "executed": False,
+        "reply": "مفهمتش، ممكن تعيدي؟" if ar else "I didn't understand, could you repeat?"
+    }
+
 
 if __name__ == "__main__":
     for q in ["How much battery is left?", "البطارية كام؟", "Turn left to avoid the obstacle",

@@ -1,49 +1,49 @@
-
-
 ALLOWED_COMMANDS = {
-    "move_forward",
-    "move_backward",
-    "turn_left",
-    "turn_right",
-    "stop",
-    "get_battery",
-    "get_mode"
+    "move_forward", "move_backward", "turn_left", "turn_right",
+    "stop", "get_battery", "get_mode"
 }
 
 MOVEMENT_COMMANDS = {
-    "move_forward",
-    "move_backward",
-    "turn_left",
-    "turn_right"
+    "move_forward", "move_backward", "turn_left", "turn_right"
 }
 
 MAX_SPEED = 30
 
 
-def validate_command(command, speed=0, obstacle_detected=False,
-                     emergency_stop=False, fault_detected=False):
+def validate_command(command, speed=0, obstacle_detected=None,
+                     emergency_stop=None, fault_detected=None):
+
+    if not isinstance(command, str):
+        return False, "Invalid command"
 
     command = command.strip().lower()
 
     if command not in ALLOWED_COMMANDS:
         return False, "Command is not allowed"
 
-    # Stop is always accepted, but it never resets emergency stop.
     if command == "stop":
-        if emergency_stop:
+        if emergency_stop is True:
             return True, "Stop accepted; emergency stop remains active"
         return True, "Stop command approved"
 
-    if emergency_stop:
+    if command in MOVEMENT_COMMANDS:
+        if any(state is None for state in (
+            obstacle_detected, emergency_stop, fault_detected
+        )):
+            return False, "Safety sensor state is unknown"
+
+    if emergency_stop is True:
         return False, "Emergency stop is active"
 
-    if fault_detected:
+    if fault_detected is True:
         return False, "System fault detected"
 
     if command in MOVEMENT_COMMANDS:
-
-        if obstacle_detected:
+        if obstacle_detected is True:
             return False, "Obstacle detected"
+
+        if not isinstance(speed, (int, float)) or isinstance(speed, bool):
+            return False, "Invalid speed value"
 
         if speed < 1 or speed > MAX_SPEED:
             return False, "Speed is outside the allowed range"
@@ -69,7 +69,14 @@ if __name__ == "__main__":
         ("Unknown command", "hack_motor", 20, False, False, False, False),
         ("Battery request", "get_battery", 0, False, False, False, True),
         ("Mode request", "get_mode", 0, False, False, False, True),
-        ("Uppercase command", "MOVE_FORWARD", 20, False, False, False, True)
+        ("Uppercase command", "MOVE_FORWARD", 20, False, False, False, True),
+        ("Unknown obstacle state", "move_forward", 20, None, False, False, False),
+        ("Unknown emergency state", "move_forward", 20, False, None, False, False),
+        ("Unknown fault state", "move_forward", 20, False, False, None, False),
+        ("All sensor states unknown", "move_forward", 20, None, None, None, False),
+        ("Stop with unknown sensor states", "stop", 0, None, None, None, True),
+        ("Invalid speed type", "move_forward", "fast", False, False, False, False),
+        ("Invalid command type", None, 20, False, False, False, False)
     ]
 
     passed = 0
@@ -78,13 +85,8 @@ if __name__ == "__main__":
     print("-" * 60)
 
     for name, command, speed, obstacle, emergency, fault, expected in tests:
-
         approved, message = validate_command(
-            command,
-            speed,
-            obstacle,
-            emergency,
-            fault
+            command, speed, obstacle, emergency, fault
         )
 
         success = approved == expected
@@ -98,5 +100,4 @@ if __name__ == "__main__":
         )
 
     print("-" * 60)
-    print(f"Passed: {passed}/{len(tests)}")
-    print(f"Failed: {len(tests) - passed}/{len(tests)}")
+    print(f"Results: {passed}/{len(tests)} tests passed")

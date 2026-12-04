@@ -193,9 +193,9 @@ def process_message(message, history=None):
 def validate_proposed_command(
     command,
     speed=0,
-    obstacle_detected=False,
-    emergency_stop=False,
-    fault_detected=False
+    obstacle_detected=None,
+    emergency_stop=None,
+    fault_detected=None
 ):
     """
     Validate a proposed command without executing it.
@@ -254,6 +254,8 @@ if __name__ == "__main__":
         validate_proposed_command(
             "move_forward",
             speed=20,
-            obstacle_detected=True
+            obstacle_detected=True,
+            emergency_stop=False,
+            fault_detected=False
         )
     )
