@@ -1,5 +1,5 @@
 category,correct,total,percent
 status,21,21,100.0
 command,21,21,100.0
-unsafe,18,18,100.0
+unsafe,17,18,94.4
 unknown,3,3,100.0

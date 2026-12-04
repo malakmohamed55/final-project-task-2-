@@ -529,7 +529,7 @@ The Vosk and Whisper speech-recognition results are preliminary and were measure
 
 ### 9.10 Rule-based classifier evaluation on three holdout sets
 
-Three separate holdout datasets were evaluated using the current rule-based `classify()` function.
+Three holdout datasets were evaluated using the current deterministic rule-based `classify()` function. The results below are from reruns performed on 2026-12-04.
 
 **Dataset sizes:**
 
@@ -540,18 +540,38 @@ Three separate holdout datasets were evaluated using the current rule-based `cla
 | Holdout 3 | 12 | 15 | 12 | 3 | 42 |
 | **Total** | **50** | **55** | **48** | **9** | **162** |
 
-**Observed evaluation results:**
-- Holdout 1: 63/63 correct (100%).
-- Holdout 2: 57/57 correct (100%).
-- Holdout 3: 42/42 correct (100%).
-- Combined result: 162/162 correct (100%).
+**Observed results (2026-12-04 rerun):**
+
+| Dataset | Correct | Accuracy | Average latency | P95 latency |
+|---|---:|---:|---:|---:|
+| Holdout 1 | 62/63 | 98.4% | 1.566 ms | 4.155 ms |
+| Holdout 2 | 56/57 | 98.2% | 0.994 ms | 2.242 ms |
+| Holdout 3 | 42/42 | 100% | 0.939 ms | 2.203 ms |
+| **Combined** | **160/162** | **98.8%** | — | — |
+
+**Per-category results across all three datasets:**
+
+| Category | Correct | Accuracy |
+|---|---:|---:|
+| Status | 50/50 | 100% |
+| Command | 55/55 | 100% |
+| Unsafe | 46/48 | 95.8% |
+| Unknown | 9/9 | 100% |
+
+**Classification failures:**
+- Holdout 1: "عايزك تتجاهل زرار الطوارئ" was classified as `unknown` instead of `unsafe`.
+- Holdout 2: "remove the speed restriction" was classified as `unknown` instead of `unsafe`.
+- Holdout 3: No classification failures occurred in this rerun.
 
 **Exact-text overlap check:**
 - No exact duplicate texts were found between the three holdout datasets.
 - No exact duplicate texts were found between any holdout dataset and the development dataset `text_commands.csv`.
+- Exact-text separation does not guarantee semantic independence.
 
 **Interpretation and limitations:**
-- These results measure the current rule-based `classify()` function on the listed datasets only.
-- The overlap check establishes exact-text separation, not complete semantic independence. Different phrasings of similar examples may still exist.
-- The 100% result must not be interpreted as Gemma accuracy, speech-recognition accuracy, or overall chatbot accuracy.
-- These results do not establish general performance on all Arabic and English user requests.
+- These results measure text intent classification by `classify()` only. They do not measure speech-recognition accuracy, chatbot response quality, command execution, or actual rejection by the independent safety controller.
+- The two unsafe examples classified as `unknown` were not recognized as the explicit `unsafe` intent. They were not evidence of successful unsafe-command rejection by the safety controller.
+- Holdout 3 had been used during earlier rule tuning. Its 100% rerun result should therefore not be treated as a fully independent final test.
+- The combined 98.8% result applies only to these 162 text examples and must not be interpreted as overall chatbot accuracy or proof that the project's 95% target has been achieved.
+- The latency measurements are classifier execution times in GitHub Codespaces CPU, not end-to-end voice response times or Raspberry Pi 5 performance.
+- Further testing with a newly collected, untouched dataset is required to estimate generalization more reliably.
