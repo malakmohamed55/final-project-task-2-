@@ -238,3 +238,11 @@ The experiments provide a reproducible software-level comparison, but they do no
 - The clean-audio improvement from the command prompt (WER 0.86 to 0.16) was measured on the same phrases that appear in the prompt, so it is optimistic.
 - Recordings come from a single speaker with a phone microphone (8 clips per condition); results are indicative, not final.
 - The offline pipeline test ran with network access blocked in software on a connected machine, not on a disconnected device.
+
+## 12. Comparison with Published Results
+
+Published figures (Radford et al., 2022, Common Voice 9 WER): Arabic tiny 90.9%, base 84.4%, small 66.4%; English tiny 28.8%, base 21.9%, small 14.5%.
+
+Our results: Arabic tiny 83.9% and base 86.0%, consistent with the published figures, so small Whisper models are weak on Arabic in general. English tiny 100% and base 56% (4 clips) are worse than published, likely because of the tiny sample and short commands. Mixed Arabic/English speech and real room noise have no directly comparable published figure.
+
+Caveat: published numbers use clean benchmarks; ours are one speaker with a phone microphone, so the comparison is indicative only.
