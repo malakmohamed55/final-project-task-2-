@@ -1,0 +1,21 @@
+clip,kind,vad_speech,wake,heard
+noisy_1,should_wake,True,True,يا كرسي، تحرك قدام.
+noisy_2,should_wake,True,True,يا كرسي، قول لي نسمة البطارية.
+noisy_3,should_wake,True,True,يا كرسي، انتشن غيل على قلوه وضع.
+noisy_4,should_wake,True,False,Ya kursiva!
+noisy_5,should_wake,True,True,Wheelchair moves forward.
+noisy_6,should_wake,True,True,"Wheelchair, tell me is about 311."
+noisy_7,should_wake,True,True,"Wheelchair, which mode you are in?"
+noisy_8,should_wake,True,True,Wheelchair.
+mixed_1,no_wake,True,False,Turn him in.
+mixed_2,no_wake,True,False,Emşi fërwërt.
+mixed_3,no_wake,True,False,البطارية كان level
+mixed_4,no_wake,True,False,شغل الماني والموت
+mixed_5,no_wake,True,False,في أبستيقل أدامي.
+mixed_6,no_wake,True,False,وقف، ستب.
+mixed_7,no_wake,True,False,Ergab eek shu aji.
+mixed_8,no_wake,True,False,الموت الحالي ايه؟
+silence_1,no_speech,False,False,
+silence_2,no_speech,False,False,
+noise_low,no_speech,False,False,
+noise_high,no_speech,False,False,

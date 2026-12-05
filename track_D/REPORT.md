@@ -250,3 +250,19 @@ Caveat: published numbers use clean benchmarks; ours are one speaker with a phon
 ## 13. Speed Optimization Attempt (beam_size=1, VAD filter)
 
 Whisper tiny/base/small were re-run on the 16 real recordings with beam_size=1 and with/without the VAD filter (light prompt). P95 latency stayed above 2 s in every useful configuration (tiny 3.1-4.7 s, base 2.0-6.3 s, small 3.5 s noisy and 10.7-11.7 s mixed). The only configuration near 2 s (base, mixed) had 12.5% command accuracy. Best accuracy was small on the noisy group (50%, one clip more than the earlier run, so within noise on 8 clips). VAD made no clear difference. Conclusion: the under-2-second target is not met on a 2-core CPU; testing on target hardware (Raspberry Pi 5 or a GPU) is required.
+
+## 14. Hands-Free Evaluation (VAD + Wake Word, offline simulation)
+
+Logic was tested on recorded clips with Whisper small (beam_size=1) and the Silero VAD bundled with faster-whisper. Wake words: "يا كرسي" / "Wheelchair" (fuzzy match on the transcript).
+
+| Test | Result |
+|---|---|
+| VAD detects speech in noisy-room clips | 8 / 8 |
+| Wake word activated when present | 7 / 8 |
+| False wake activation on speech without wake word (mixed clips) | 0 / 8 |
+| VAD false alarms on synthetic silence and white noise | 0 / 4 |
+| Wake false activation on silence and noise | 0 / 4 |
+
+The one miss (noisy_4) was an Arabic wake word transcribed as "Ya kursiva!", a Whisper small error rather than a VAD error.
+
+Limits: 20 clips, one speaker, synthetic silence and noise, no continuous live microphone, and wake detection depends on STT text (slow, 3 to 7 s). A dedicated wake-word engine (for example openWakeWord or Porcupine) is recommended for the chair. The demo app still uses push-to-record, so full hands-free operation is NOT implemented; only its logic was measured.

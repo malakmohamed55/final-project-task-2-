@@ -1,0 +1,27 @@
+noisy_1 should_wake VAD: True WAKE: True | يا كرسي، تحرك قدام.
+noisy_2 should_wake VAD: True WAKE: True | يا كرسي، قول لي نسمة البطارية.
+noisy_3 should_wake VAD: True WAKE: True | يا كرسي، انتشن غيل على قلوه وضع.
+noisy_4 should_wake VAD: True WAKE: False | Ya kursiva!
+noisy_5 should_wake VAD: True WAKE: True | Wheelchair moves forward.
+noisy_6 should_wake VAD: True WAKE: True | Wheelchair, tell me is about 311.
+noisy_7 should_wake VAD: True WAKE: True | Wheelchair, which mode you are in?
+noisy_8 should_wake VAD: True WAKE: True | Wheelchair.
+mixed_1 no_wake VAD: True WAKE: False | Turn him in.
+mixed_2 no_wake VAD: True WAKE: False | Emşi fërwërt.
+mixed_3 no_wake VAD: True WAKE: False | البطارية كان level
+mixed_4 no_wake VAD: True WAKE: False | شغل الماني والموت
+mixed_5 no_wake VAD: True WAKE: False | في أبستيقل أدامي.
+mixed_6 no_wake VAD: True WAKE: False | وقف، ستب.
+mixed_7 no_wake VAD: True WAKE: False | Ergab eek shu aji.
+mixed_8 no_wake VAD: True WAKE: False | الموت الحالي ايه؟
+silence_1 no_speech VAD: False WAKE: False | 
+silence_2 no_speech VAD: False WAKE: False | 
+noise_low no_speech VAD: False WAKE: False | 
+noise_high no_speech VAD: False WAKE: False | 
+
+== SUMMARY ==
+VAD detects speech (noisy, 8): 8 / 8
+Wake word activated (should wake, 8): 7 / 8
+False activation on speech without wake word (mixed, 8): 0 / 8
+VAD false alarms on silence/noise (4): 0 / 4
+Wake false activation on silence/noise (4): 0 / 4
