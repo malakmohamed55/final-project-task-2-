@@ -266,3 +266,25 @@ Logic was tested on recorded clips with Whisper small (beam_size=1) and the Sile
 The one miss (noisy_4) was an Arabic wake word transcribed as "Ya kursiva!", a Whisper small error rather than a VAD error.
 
 Limits: 20 clips, one speaker, synthetic silence and noise, no continuous live microphone, and wake detection depends on STT text (slow, 3 to 7 s). A dedicated wake-word engine (for example openWakeWord or Porcupine) is recommended for the chair. The demo app still uses push-to-record, so full hands-free operation is NOT implemented; only its logic was measured.
+
+## 15. Additional Output Files (added after Section 10)
+
+| File | Description |
+|---|---|
+| run_stt_eval.py | Whisper x synthetic noise (20/10/5 dB) x prompt evaluation |
+| run_real_eval.py | Real recordings (mixed + noisy room), Whisper tiny and base |
+| run_real_eval_small.py | Real recordings, Whisper small with light prompt |
+| run_fast_eval.py | Speed experiment (beam_size=1, VAD filter), all three models |
+| run_handsfree_eval.py | VAD and wake-word evaluation on recordings |
+| visualize_real.py | Charts for the real-recording results |
+| results/stt_eval_*.csv, stt_eval_log.txt | Synthetic-noise results |
+| results/real_eval_*.csv, real_eval_small_*.csv and logs | Real-recording results |
+| results/fast_eval_*.csv, fast_eval_log.txt | Speed-experiment results |
+| results/handsfree_eval.csv, handsfree_log.txt | Hands-free results |
+| results/offline_full_log.txt | Full pipeline run with the network blocked |
+| results/real_accuracy_mixed.png, real_accuracy_noisy.png | Command accuracy charts (target line 95%) |
+| results/real_latency_mixed.png, real_latency_noisy.png | P95 latency charts (target line 2 s) |
+| ../audio/mixed_1..8, noisy_1..8 (.m4a and .wav) | Own recordings: mixed-language and noisy-room (32 files) |
+| ../track_A/chatbot_app.py | Own prototype (Gradio app, simulation mode) |
+
+Note: the charts in Section 6 files named wer_comparison.png, processing_time_comparison.png and accuracy_vs_speed.png belong to the first benchmark (8 clips, Tiny and Base only). The real_* charts above reflect the later experiments.

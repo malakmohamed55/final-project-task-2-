@@ -321,10 +321,10 @@ def generate_reply(message, history):
         if PENDING_COMMAND is not None:
             pending, PENDING_COMMAND = PENDING_COMMAND, None
             if norm in ("ايوه", "أيوه", "اه", "أه", "نعم", "yes", "yeah", "confirm"):
-                result = core_respond(pending)
+                result = core_respond(pending, simulation_mode=True)
                 return result["reply"] + (" (محاكاة، مفيش حركة فعلية)" if is_arabic(pending) else " (simulation, no physical movement)")
             return "تمام، اتلغى الأمر." if is_arabic(message) else "Okay, command cancelled."
-        core = core_respond(message)
+        core = core_respond(message, simulation_mode=True)
         if core["intent"] == "command" and core.get("command") != "stop" and core.get("approved"):
             PENDING_COMMAND = message
             return ("تقصدي: " + message + " ؟ قولي أيوه للتأكيد." if is_arabic(message)
