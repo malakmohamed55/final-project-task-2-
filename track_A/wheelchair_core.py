@@ -163,7 +163,7 @@ def respond(text, state=None, default_speed=15, simulation_mode=False):
     if state is not None:
         s.update(state)
 
-    ar = any("\\u0600" <= c <= "\\u06FF" for c in (text or ""))
+    ar = any("\u0600" <= c <= "\u06FF" for c in (text or ""))
     c = classify(text)
 
     if simulation_mode:
