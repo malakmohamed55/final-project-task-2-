@@ -46,3 +46,60 @@ def guard(reply, ar):
         return ("مش متأكد من ده. تحبي نتكلم في حاجة تانية؟" if ar else
                 "I'm not sure about that. Would you like to talk about something else?")
     return reply
+
+
+# ---- extra everyday talk (added) ----
+import random as _random
+import datetime as _dt
+
+_EXT = [
+ (["صداع", "ألم", "وجع", "بيوجعني", "دوخه", "دايخ", "دايخه", "headache", "pain", "hurts", "dizzy"],
+  "ألف سلامة عليكي. لو الوجع شديد أو مستمر كلّمي حد من أهلك أو الدكتور، ولو الحالة طارئة اطلبي الإسعاف.",
+  "I'm sorry you are in pain. If it is strong or does not go away, please tell family or a doctor, and call emergency services if it is urgent."),
+ (["جعان", "جعانه", "hungry"],
+  "لو جعانة قولي لحد من أهلك يحضّرلك أكل. تحبي نتكلم عن أكلة بتحبيها؟",
+  "If you are hungry, please ask someone to prepare food. Would you like to talk about your favorite meal?"),
+ (["عطشان", "عطشانه", "thirsty"],
+  "اشربي مياه يا حبيبتي، ولو محتاجة حد يجيبلك قوليله.",
+  "Please have some water, and ask someone to bring it if you need help."),
+ (["نعسان", "نعسانه", "عايزه انام", "sleepy"],
+  "ارتاحي يا حبيبتي، النوم مهم. تصبحي على خير.",
+  "Please rest, sleep is important. Good night."),
+ (["بحبك", "love you"],
+  "ربنا يخليكي. أنا هنا علشانك.", "That is kind of you. I'm always here for you."),
+ (["اسمك ايه", "اسمك", "what is your name"],
+  "أنا مساعد الكرسي. تقدري تنادي عليا يا كرسي.", "I'm your wheelchair assistant. You can call me Wheelchair."),
+ (["احفادي", "ولادي", "بنتي", "ابني", "اهلي", "grandchildren", "my family", "my kids"],
+  "الأهل نعمة كبيرة. احكيلي عنهم، اسمهم إيه وبتحبي تعملي معاهم إيه؟",
+  "Family is a blessing. Tell me about them. What do you like to do together?"),
+ (["نكته", "نكت", "joke", "funny"], None, None),
+]
+
+_JOKES_AR = ["مرة واحد راح للدكتور قاله: مفيش حاجة تعبانه فيا غير إني بنسى. قاله الدكتور: من امتى؟ قاله: من امتى إيه؟",
+             "واحد سأل صاحبه: الساعة كام؟ قاله: بدري. قاله: بدري على إيه؟ قاله: على إني أعرف."]
+_JOKES_EN = ["Why did the scarecrow win an award? Because he was outstanding in his field.",
+             "I told my plant a joke. It did not laugh, but it did seem to grow on me."]
+
+def _ext_talk(text):
+    t = normalize(text)
+    ar = any("\u0600" <= c <= "\u06FF" for c in text)
+    if _has(t, ["الساعه كام", "كام الساعه", "what time is it", "current time"]):
+        n = _dt.datetime.now().strftime("%H:%M")
+        return ("الساعة دلوقتي " + n + " حسب ساعة الجهاز.") if ar else ("It is " + n + " according to this device's clock.")
+    if _has(t, ["النهارده ايه", "تاريخ النهارده", "what day is it", "today's date", "what is the date"]):
+        d = _dt.datetime.now().strftime("%Y-%m-%d")
+        return ("تاريخ النهارده " + d + " حسب ساعة الجهاز.") if ar else ("Today is " + d + " according to this device's clock.")
+    for words, r_ar, r_en in _EXT:
+        if _has(t, words):
+            if r_ar is None:
+                return _random.choice(_JOKES_AR) if ar else _random.choice(_JOKES_EN)
+            return r_ar if ar else r_en
+    return None
+
+_orig_smalltalk = smalltalk
+
+def smalltalk(text):
+    r = _orig_smalltalk(text)
+    if r:
+        return r
+    return _ext_talk(text)
